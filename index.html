@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechatronics and AI Quest Book</title>
+<meta name="claude:search" content="An interactive quest book for learning AI and mechatronics, laid out like a game progression tree. Fourteen chapters (Python, Bash and Git, C, C++, machine learning, edge AI and reinforcement learning, MATLAB and Simulink, PLC ladder logic, G-code, assembly, Verilog, Rust, Julia, LabVIEW) have checkable quests that teach transferable skills, chapter star projects, hardware lists and free resources. A capstone lets you pick a telepresence centaur robot driven by a sensor suit and VR headset, a factory cell, mobile robot, drone or exoskeleton, and a final Pro Build adds CAD, PCB, PLC, ROS 2, cloud and safety, with a cost breakdown. Dark styling with pixel lettering and a glowing tech tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#13111b;--p1:#1c1928;--p2:#262236;--p3:#312c45;--ink:#f4effb;--mut:#b9b0cc;--line:#3b3552;--acc:#ff6b5b;--acc2:#ff9ecb;--px:"Pixelify Sans","Courier New",monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--px);font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(30px,4.2vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 85% 30%,rgba(255,107,91,.20),transparent 55%),radial-gradient(ellipse at 10% 0%,rgba(74,168,255,.16),transparent 50%)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.top p{font-size:17px;max-width:62ch;margin-top:14px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--p1);border:2px solid var(--line);border-radius:6px;padding:12px 14px}
+.stat b{display:block;font:700 34px/1 var(--px)}
+.stat span{font-size:14px;color:var(--mut)}
+.stat.st b{color:var(--acc2)}
+.tree{margin-top:26px;background:linear-gradient(180deg,#1a1726,#15121f);border:2px solid var(--line);border-radius:10px;padding:8px}
+.tree svg{display:block;width:100%;min-width:760px;height:auto}
+.tree a{cursor:pointer}
+.tree a:hover .hex,.tree a:focus .hex{stroke-width:5}
+.tlab{font:600 15px Rubik,sans-serif;fill:var(--ink)}
+.tglyph{font:700 20px var(--px)}
+.tier{font:500 14px var(--px);fill:var(--mut)}
+.bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.next{flex:1 1 380px;background:var(--p1);border:2px solid var(--line);border-left:6px solid var(--m,var(--acc));border-radius:6px;padding:12px 16px}
+.next small{color:var(--mut);font-size:14px}
+.next a{font-weight:600;text-decoration:none}
+.next a:hover{text-decoration:underline}
+.ctl{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid var(--line);background:var(--p2);font-weight:500}
+.btn:hover{background:var(--p3)}
+.btn[aria-pressed=true]{border-color:var(--acc2);color:var(--acc2)}
+.btn.warn{border-color:var(--acc);color:var(--acc)}
+.sync{font-size:14px;color:var(--mut);width:100%}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(19,17,27,.94);border-block:2px solid var(--line);padding:8px max(5vw,16px)}
+nav .scroll{display:flex;gap:8px;max-width:1240px;margin-inline:auto;padding-bottom:2px}
+nav a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;padding:8px 12px;border-radius:6px;background:var(--p1);border:2px solid var(--line);font-size:14px;min-height:40px}
+nav a i{font:700 13px var(--px);font-style:normal;color:var(--m)}
+nav a em{font-style:normal;color:var(--mut)}
+nav a.full{border-color:var(--m)}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px}
+.step{position:relative;background:var(--p1);border:2px solid var(--line);padding:16px 18px 16px 18px;margin-right:22px;border-radius:6px}
+.step:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50%;width:0;height:0;border:9px solid transparent;border-left:12px solid var(--mut);transform:translateY(-50%)}
+.step b{display:block;font:700 20px var(--px);margin-bottom:4px}
+.step p{font-size:15px;color:var(--mut)}
+.step svg{width:40px;height:40px;margin-bottom:8px}
+
+/* inventory */
+.inv{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:4px 10px 4px 6px;border-radius:4px;background:var(--p2);border:1px solid var(--line);white-space:nowrap}
+.chip::before{content:"";width:12px;height:12px;flex:none;background:var(--m);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.chip.no{opacity:.38}
+.chip.no::before{background:var(--mut)}
+.chip.s::before{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);width:14px;height:14px}
+
+/* chapter */
+.ch{border-top:2px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--m) 9%,transparent),transparent 280px)}
+.chead{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,260px);gap:22px;align-items:center}
+.glyph{width:92px;height:92px;display:grid;place-items:center;font:700 30px var(--px);color:var(--bg);background:var(--m);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.chead .kick{font-size:15px;color:var(--mut);margin-bottom:6px}
+.chead .kick b{color:var(--m);font-weight:600}
+.chead p.why{margin-top:10px;max-width:66ch}
+.prog b{font:700 28px var(--px)}
+.prog .track{height:14px;background:var(--p2);border:2px solid var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.prog .fill{height:100%;background:var(--m);transition:width .4s}
+.prog small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:24px;margin-top:26px;align-items:start}
+.quests{display:grid;gap:10px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;background:var(--p1);border:2px solid var(--line);border-radius:6px;padding:12px 14px 12px 10px;transition:border-color .2s}
+.q.done{border-color:color-mix(in srgb,var(--m) 60%,var(--line))}
+.q.done h4 .t{text-decoration:line-through;text-decoration-color:var(--m);text-decoration-thickness:2px}
+.q.lock{opacity:.55}
+.q h4{margin:0;font-size:17px;font-weight:600}
+.q h4 .n{font:700 14px var(--px);color:var(--m);margin-right:6px}
+.q p{font-size:15.5px;color:var(--mut);margin-top:4px}
+.q .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;font-size:13.5px;color:var(--mut)}
+.q .lk{font-size:13.5px;color:var(--acc);margin-top:6px}
+.cb{appearance:none;-webkit-appearance:none;margin:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;background:none;border:0}
+.cb::before{content:"";width:26px;height:26px;border:3px solid var(--m);border-radius:3px;background:var(--bg)}
+.cb:checked::before{background:var(--m);box-shadow:inset 0 0 0 4px var(--bg)}
+.cb:disabled{cursor:not-allowed}
+.cb:disabled::before{border-color:var(--line)}
+.star{background:linear-gradient(135deg,color-mix(in srgb,var(--m) 22%,var(--p1)),var(--p1) 60%);border:2px solid var(--m);padding:16px 16px 16px 10px;margin-top:6px}
+.star h4{font:700 22px var(--px)}
+.star ul{margin:8px 0 0;padding-left:20px;color:var(--ink);font-size:15.5px}
+.star li{margin:3px 0}
+.star .badge{display:inline-block;font:700 13px var(--px);background:var(--m);color:var(--bg);padding:2px 8px;border-radius:3px;margin-bottom:6px}
+aside{display:grid;gap:14px}
+.box{background:var(--p1);border:2px solid var(--line);border-radius:6px;padding:14px 16px}
+.box h3{font-size:19px;margin-bottom:8px;color:var(--m)}
+.hw{display:grid;gap:6px;font-size:15px}
+.hw div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.hw span:last-child{color:var(--mut);white-space:nowrap;flex:none}
+.res{display:grid;gap:10px;font-size:15px}
+.res a{font-weight:600;text-decoration-color:var(--m);text-underline-offset:3px}
+.res small{display:block;color:var(--mut);font-size:14px}
+
+/* mega */
+.mega{background:radial-gradient(ellipse at 50% 0%,rgba(255,107,91,.22),transparent 60%),#17131f;border-top:2px solid var(--line)}
+.fac{margin-top:22px;background:#1b1727;border:2px solid var(--line);border-radius:10px;padding:8px}
+.fac svg{display:block;width:100%;min-width:720px;height:auto}
+.fl{font:600 14px Rubik,sans-serif;fill:var(--ink)}
+.fl2{font:400 13px Rubik,sans-serif;fill:var(--mut)}
+
+/* shopping */
+.shop{display:grid;gap:10px;margin-top:18px}
+.srow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 90px;gap:14px;align-items:center;font-size:15px}
+.srow .tr{height:22px;background:var(--p2);border-radius:3px;overflow:hidden}
+.srow .tr div{height:100%;background:linear-gradient(90deg,var(--m),color-mix(in srgb,var(--m) 50%,transparent))}
+.srow b{text-align:right;font-weight:600}
+.ult{background:radial-gradient(ellipse at 50% 0%,rgba(196,181,255,.22),transparent 60%),#15131f;border-top:2px solid var(--line)}
+.cost{display:grid;gap:8px;margin:16px 0 8px}
+.crow{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 86px 86px;gap:12px;align-items:center;font-size:15px}
+.crow .bars{display:grid;gap:3px}
+.crow .bars div{height:9px;border-radius:2px}
+.crow .b1{background:#7fe0ff}.crow .b2{background:#c4b5ff}
+.crow b{text-align:right;font-weight:600}
+.crow small{display:block;color:var(--mut);font-size:13px}
+.crow.h{font-size:14px;color:var(--mut)}
+.crow.tot{border-top:2px solid var(--line);padding-top:10px;font-size:17px}
+.crow.tot b{font:700 22px var(--px)}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr) 72px 72px}.crow.tot b{font-size:18px}.crow .bars{grid-column:1/-1;grid-row:2}.crow .sub{display:none}}
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.cap{text-align:left;background:var(--p1);border:2px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start;min-height:44px}
+.cap svg{width:44px;height:44px;fill:#ff9ecb;stroke:#ff9ecb}
+.cap b{font:700 18px var(--px)}
+.cap span{font-size:14.5px;color:var(--mut)}
+.cap:hover{background:var(--p2)}
+.cap[aria-pressed=true]{border-color:#ff9ecb;background:linear-gradient(135deg,rgba(255,158,203,.18),var(--p1))}
+.capnote{margin-top:12px;font-size:15px;color:var(--mut);max-width:80ch}
+.capnote b{color:#ff9ecb}
+.q p.ex{color:var(--ink);background:var(--p2);border-radius:4px;padding:6px 10px;margin-top:8px}
+.q p.ex b{color:#ff9ecb;font-weight:600}
+@media(max-width:900px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cap.feat{border-color:#7cf0e0}.cap.feat svg{fill:#7cf0e0;stroke:#7cf0e0}
+.cap em.mine{font-style:normal;font:700 12px var(--px);background:#7cf0e0;color:#13111b;padding:2px 8px;border-radius:3px;justify-self:start}
+.tcp{margin-top:22px;border:2px solid #7cf0e0;border-radius:10px;padding:18px;background:linear-gradient(180deg,rgba(124,240,224,.10),transparent 300px)}
+.tcp h3{color:#7cf0e0}
+.tcart{margin-top:16px;background:#1b1727;border:2px solid var(--line);border-radius:10px;padding:8px}
+.tcart svg{display:block;width:100%;min-width:680px;height:auto}
+.tcgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.caps{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:1100px){.caps{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:700px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tcgrid{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--p3);border:2px solid var(--acc2);border-radius:8px;padding:12px 18px;font:700 18px var(--px);z-index:10;transition:transform .35s;max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.spin{transform-origin:965px 380px;animation:sp 40s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}.toast,.prog .fill{transition:none}}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.cbody{grid-template-columns:minmax(0,1fr)}.chead{grid-template-columns:auto minmax(0,1fr)}.chead .prog{grid-column:1/-1}.how{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.step:nth-child(2)::after{display:none}}
+@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}.step{margin-right:0}.step::after{display:none}.glyph{width:64px;height:64px;font-size:22px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:26px}.srow{grid-template-columns:minmax(0,1fr) 80px}.srow .tr{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Mechatronics + AI Quest Book</h1>
+        <p>Fourteen chapters, each one a mod with its own questline: twelve languages plus a two-chapter AI track. Finish quests to craft items, combine items to unlock new chapters, earn each chapter's star, and then pick a capstone machine (your own Telepresence Centaur, a smart factory cell, a mobile robot, a drone or an exoskeleton) and build it with everything you've learned. The final boss, the Pro Build, takes a machine to professional, industry-ready standard.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="tree scroll" id="tree" aria-label="Tech tree of all chapters"></div>
+    <div class="bar-row">
+      <div class="next" id="next"></div>
+      <div class="ctl">
+        <button class="btn" id="sandbox" aria-pressed="false">Free build: unlock all</button>
+        <button class="btn" id="reset">Reset progress</button>
+      </div>
+      <p class="sync" id="sync">Progress saves in this browser.</p>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Chapters"><div class="scroll" id="nav"></div></nav>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How the quest book works</h2>
+    <div class="how">
+      <div class="step"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="#4aa8ff" stroke-width="4"/><path d="M12 20l6 6 10-12" fill="none" stroke="#4aa8ff" stroke-width="4"/></svg><b>Do a quest</b><p>Each quest is a small build or exercise you can finish in an evening or a weekend. Tick it when it works.</p></div>
+      <div class="step"><svg viewBox="0 0 40 40"><path d="M20 3l15 17-15 17L5 20z" fill="#ffc845"/><path d="M20 3l15 17H5z" fill="#ffe08a"/></svg><b>Craft an item</b><p>Every quest gives you an item: a skill you now own. Later quests list the items they need, sometimes from other chapters.</p></div>
+      <div class="step"><svg viewBox="0 0 40 40"><path d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#ff8a4c"/></svg><b>Earn the star</b><p>Each chapter ends with a capstone project that uses every item from that chapter. That's the chapter's star.</p></div>
+      <div class="step"><svg viewBox="0 0 40 40"><path d="M20 1l4 11 11-4-4 11 11 4-11 4 4 11-11-4-4 11-4-11-11 4 4-11L-2 23l11-4L5 8l11 4z" fill="#ff9ecb"/></svg><b>Build your capstone</b><p>The stars are ingredients for one final machine. Each stage of it needs the star from a different chapter.</p></div>
+    </div>
+    <p class="mut" style="margin-top:18px;max-width:75ch">Recommended route: Python first, then a week of Bash and Git, then C and C++ on an Arduino and an ESP32. Start Neural Forge next, since AI is half your goal and it feeds Edge Mind and your capstone. After that, the rest of Tier 3 and Tier 4 can be done in any order. Julia and LabVIEW are optional side chapters. Time estimates assume about 5 to 8 hours a week.</p>
+    <h3 style="margin-top:30px">Your inventory</h3>
+    <div class="inv" id="inv"></div>
+  </div>
+</section>
+
+<main id="chapters"></main>
+
+<section class="band mega" id="mega">
+  <div class="wrap">
+    <div class="chead" style="--m:#ff9ecb">
+      <div class="glyph" style="background:linear-gradient(135deg,#ff6b5b,#ff9ecb)">★</div>
+      <div>
+        <div class="kick"><b>Mega Star</b> · Every chapter · about 2 to 3 months</div>
+        <h2>Your Capstone Machine</h2>
+        <p class="why">Every intelligent machine, from a factory robot to a delivery robot, a drone or a medical exoskeleton, is built from the same layers. The ten stages below teach each layer as a general skill. Pick the machine that excites you, and each stage shows what it means for that machine. You can switch at any time, and your progress stays.</p>
+      </div>
+      <div class="prog" id="megaprog"></div>
+    </div>
+    <div class="fac scroll" aria-label="The layers of an intelligent machine">
+      <svg viewBox="0 0 1000 410" role="img" aria-label="Loop of sense, perceive, decide, control and act, with an operations layer above and a safety layer below">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9b0cc"/></marker></defs>
+        <rect x="30" y="18" width="940" height="50" rx="8" fill="#1f2a3a" stroke="#35d0c0" stroke-width="2"/>
+        <text x="50" y="49" class="fl">Operations</text><text x="160" y="49" class="fl2">Git + Bash, Linux, Docker, MQTT, cloud dashboards, SQL logs, CI tests</text>
+        <g id="blocks"></g>
+        <path d="M890 262 V300 H110 V262" fill="none" stroke="#b9b0cc" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+        <rect x="330" y="288" width="340" height="26" rx="13" fill="#1b1727"/>
+        <text x="500" y="306" text-anchor="middle" class="fl2" style="fill:#ece6f7">The physical world changes, and the sensors see it</text>
+        <rect x="30" y="336" width="940" height="50" rx="8" fill="#3a1f24" stroke="#ef5f45" stroke-width="2"/>
+        <text x="50" y="367" class="fl">Safety</text><text x="130" y="367" class="fl2">Rust watchdog, e-stop circuit, hard limits, fault modes. It can override every layer above.</text>
+      </svg>
+    </div>
+    <h3 style="margin-top:28px">Choose your capstone</h3>
+    <div class="caps" id="caps" role="group" aria-label="Choose your capstone"></div>
+    <p class="capnote" id="capnote"></p>
+    <div id="tcpanel" class="tcp" hidden>
+      <h3>Telepresence Centaur build path</h3>
+      <p class="mut" style="margin-top:8px;max-width:75ch">This is your own design, a cousin of the telepresence robots that research labs build for disaster response and space. Build it in seven stages, each a working machine you can show off on its own. Stages 1 to 4 cost about $500 to $1,150 and are the most impressive per dollar. The full build runs about $1,200 to $6,000, depending on the servos and on how fancy the mat gets.</p>
+      <div class="scroll tcart"><svg viewBox="0 0 1000 380" role="img" aria-label="Operator in a sensor suit and VR headset on a roller mat, linked to a six-legged robot with a humanoid upper body">
+        <defs><linearGradient id="mat" x1="0" x2="1"><stop offset="0" stop-color="#2e2943"/><stop offset="1" stop-color="#3b3552"/></linearGradient></defs>
+        <ellipse cx="190" cy="342" rx="150" ry="14" fill="#0f0d16"/>
+        <rect x="60" y="300" width="260" height="34" rx="17" fill="url(#mat)" stroke="#57507a" stroke-width="3"/>
+        <g fill="#1b1727" stroke="#8d8fa8" stroke-width="2"><circle cx="90" cy="317" r="9"/><circle cx="130" cy="317" r="9"/><circle cx="170" cy="317" r="9"/><circle cx="210" cy="317" r="9"/><circle cx="250" cy="317" r="9"/><circle cx="290" cy="317" r="9"/></g>
+        <ellipse cx="190" cy="190" rx="70" ry="14" fill="none" stroke="#ffb08a" stroke-width="4"/>
+        <line x1="120" y1="190" x2="120" y2="300" stroke="#ffb08a" stroke-width="3"/><line x1="260" y1="190" x2="260" y2="300" stroke="#ffb08a" stroke-width="3"/>
+        <g stroke="#c9cbe0" stroke-width="12" stroke-linecap="round" fill="none"><path d="M190 120 V205"/><path d="M190 205 L168 250 L176 298"/><path d="M190 205 L214 248 L206 298"/><path d="M190 130 L150 160 L128 128"/><path d="M190 130 L232 158 L262 140"/></g>
+        <circle cx="190" cy="96" r="20" fill="#c9cbe0"/>
+        <rect x="170" y="86" width="44" height="18" rx="6" fill="#13111b" stroke="#7cf0e0" stroke-width="3"/>
+        <g fill="#7cf0e0"><circle cx="160" cy="146" r="5"/><circle cx="138" cy="140" r="5"/><circle cx="220" cy="146" r="5"/><circle cx="248" cy="148" r="5"/><circle cx="190" cy="160" r="5"/><circle cx="178" cy="228" r="5"/><circle cx="202" cy="228" r="5"/><circle cx="172" cy="275" r="5"/><circle cx="210" cy="275" r="5"/></g>
+        <g fill="#ffc845"><circle cx="126" cy="124" r="7"/><circle cx="264" cy="138" r="7"/></g>
+        <path d="M360 150 H610" stroke="#7cf0e0" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+        <path d="M610 200 H360" stroke="#6c8cff" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+        <text x="485" y="138" text-anchor="middle" class="fl">Pose + steps</text>
+        <text x="485" y="226" text-anchor="middle" class="fl">Stereo video</text>
+        <ellipse cx="800" cy="342" rx="170" ry="14" fill="#0f0d16"/>
+        <g stroke="#a6e05a" stroke-width="9" stroke-linecap="round" fill="none"><path d="M730 262 L680 230 L660 334"/><path d="M800 270 L800 236 L772 336"/><path d="M870 262 L920 230 L944 334"/><path d="M760 268 L720 260 L706 336"/><path d="M840 268 L884 258 L900 336"/></g>
+        <ellipse cx="800" cy="258" rx="100" ry="26" fill="#2e2943" stroke="#a6e05a" stroke-width="3"/>
+        <rect x="770" y="150" width="60" height="96" rx="10" fill="#3b3552" stroke="#7cf0e0" stroke-width="3"/>
+        <g stroke="#ffc845" stroke-width="10" stroke-linecap="round" fill="none"><path d="M776 166 L736 194 L716 160"/><path d="M824 166 L866 190 L894 172"/></g>
+        <g fill="#ffc845"><circle cx="714" cy="154" r="8"/><circle cx="898" cy="170" r="8"/></g>
+        <rect x="794" y="134" width="12" height="18" fill="#8d8fa8"/>
+        <rect x="772" y="102" width="56" height="34" rx="8" fill="#2e2943" stroke="#6c8cff" stroke-width="3"/>
+        <circle cx="788" cy="119" r="7" fill="#6c8cff"/><circle cx="812" cy="119" r="7" fill="#6c8cff"/>
+        <text x="40" y="40" class="fl">Operator</text><text x="40" y="58" class="fl2">IMU suit, flex gloves, VR headset</text>
+        <text x="40" y="372" class="fl2">Roller mat keeps you in place, harness keeps you safe</text>
+        <text x="930" y="40" text-anchor="end" class="fl">Centaur robot</text><text x="930" y="58" text-anchor="end" class="fl2">Stereo head, humanoid arms and hands</text>
+        <text x="960" y="372" text-anchor="end" class="fl2">Six legs: three feet always on the ground</text>
+      </svg></div>
+      <div class="tcgrid">
+        <div class="box" style="--m:#7cf0e0"><h3>How it stays balanced</h3><p style="font-size:15px">A hexapod walking with a tripod gait always has three feet on the ground, so it stays stable even when standing still. Keep the torso's centre of mass low and inside the triangle the feet make, and limit how far the torso can lean. Your legs don't steer the robot's legs one to one. Your walking becomes speed and turn commands, and the gait controller decides where each foot goes. A quadruped is faster and looks great, but it needs the RL balance policy from stage 6.</p></div>
+        <div class="box" style="--m:#7cf0e0"><h3>Mat options</h3><div class="hw"><div><span>Foot IMUs detect walking in place</span><span>$0 extra</span></div><div><span>1D treadmill + rotating base</span><span>$100–400</span></div><div><span>Low-friction dish + slippery shoes</span><span>$150–500</span></div><div><span>Motorised omnidirectional treadmill</span><span>$3,000+</span></div></div></div>
+      </div>
+      <div class="quests" id="tcq" style="margin-top:16px"></div>
+    </div>
+    <div class="cbody">
+      <div class="quests" id="megaq"></div>
+      <aside id="megaside"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="band ult" id="ultimate">
+  <div class="wrap">
+    <div class="chead" style="--m:#c4b5ff">
+      <div class="glyph" style="background:linear-gradient(135deg,#7fe0ff,#c4b5ff 50%,#ff9ecb)">✦</div>
+      <div>
+        <div class="kick"><b>Ultimate Star</b> · Final boss · about 6 to 12 months</div>
+        <h2>The Pro Build</h2>
+        <p class="why">The capstone proves you can program. The Pro Build proves you can engineer. Take your capstone, or a new machine, to professional standard. That means CAD with real drawings, your own PCB, industrial controls and fieldbuses, ROS 2, AI on real production data, cloud data and SQL, automated tests, and a safety review. These are the skills automation and robotics employers hire for, whatever the machine.</p>
+      </div>
+      <div class="prog" id="ultprog"></div>
+    </div>
+    <h3 style="margin-top:30px">What it costs</h3>
+    <p class="mut" style="margin-top:8px;max-width:72ch">These are the costs on top of the quest book, as rough 2026 US prices, for an industrial-style build like a factory cell. A drone or exoskeleton skips the pneumatics and VFD but adds parts of its own, so use these numbers as a guide. The budget build reuses your earlier boards, uses a makerspace for machining, and swaps the industrial PLC and HMI for OpenPLC and a Pi touchscreen. The full build buys the real industrial versions.</p>
+    <div class="cost" id="cost"></div>
+    <div class="cbody">
+      <div class="quests" id="ultq"></div>
+      <aside id="ultside"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="wrap">
+    <h2>What the hardware costs</h2>
+    <p class="mut" style="margin-top:10px;max-width:70ch">Rough upper estimates in US dollars for parts bought new, using cheap clones where they work fine. Most parts carry over: the Arduino from Copper Core also serves as your PLC and your assembly board. Several chapters cost nothing.</p>
+    <div class="shop" id="shoplist"></div>
+  </div>
+</section>
+
+<footer>Prices are rough 2026 estimates and vary by store. Every resource linked here is free; MATLAB itself needs a license, but the Onramp courses are free. Your progress saves in this browser, and when you're signed in it also syncs to your account.</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const CH=[
+{id:'py',n:'Serpent Works',l:'Python',t:1,c:'#4aa8ff',g:'Py',time:'6 to 8 weeks',
+why:'Python is the glue of robotics: you use it to test ideas, crunch sensor data, plot results, do the maths behind robot arms, run computer vision, and talk to microcontrollers over USB. It also has the gentlest learning curve.',
+hw:[['Any laptop or desktop','$0']],
+res:[['CS50P (Harvard)','https://cs50.harvard.edu/python/','Free full course with videos and graded problem sets. Best starting point.'],['Automate the Boring Stuff','https://automatetheboringstuff.com/','Free book, very practical, great for files and scripting.'],['Python tutorial','https://docs.python.org/3/tutorial/','The official reference tutorial.'],['NumPy quickstart','https://numpy.org/doc/stable/user/quickstart.html','Arrays and matrices for kinematics.']],
+q:[['First spark','Install Python 3 and VS Code. Run a script that prints "Hello, actuator" and does a sum with variables.','Spark Shard'],
+['Unit forge','Write a unit converter with functions: mm to inches, rpm to rad/s, N·m to oz·in. Ask the user for input and handle bad input with try/except.','Logic Core'],
+['Parts ledger','Keep a parts inventory in a list of dictionaries (name, qty, price). Print the total value, find low-stock parts, and sort by price.','Data Crystal'],
+['Sensor scroll','Generate 500 fake temperature readings with the random module, save them to a CSV file, read it back, and report min, max and average.','Log Scroll'],
+['Plot lens','Use matplotlib to plot a DC motor speed step response, ω(t) = ω_max·(1 − e^(−t/τ)), for three different time constants on one chart.','Plot Lens'],
+['Blueprint class','Write Motor and Servo classes with attributes and methods. A servo should refuse angles outside 0 to 180°.','Blueprint Mold'],
+['Kinematic matrix','Use NumPy to compute forward kinematics for a 2-link arm: given two joint angles, find the gripper position. Check one case by hand with trigonometry.','Kinematic Matrix']],
+s:['Arm Simulator Star','An animated 2-link robot arm on screen that reaches for wherever you click.',['Inverse kinematics: turn a target (x, y) into two joint angles','Animate the arm moving smoothly with matplotlib or pygame','Shade the area the arm can\'t reach and refuse targets inside it','Sliders to change link lengths live','Save the arm\'s path to a CSV file'],'Serpent Star']},
+
+{id:'sh',n:'Shell Forge',l:'Bash + Git',t:1,c:'#35d0c0',g:'$_',time:'1 to 2 weeks',
+why:'Every robot computer, from a Raspberry Pi to a factory server, is driven from a terminal. Git keeps a history of every version of your code so a broken change is never a disaster.',
+hw:[['Computer (Windows: install Git Bash or WSL)','$0']],
+res:[['The Missing Semester (MIT)','https://missing.csail.mit.edu/','Shell, scripting, Git and tools in short lectures.'],['Learn Git Branching','https://learngitbranching.js.org/','Interactive visual Git game.'],['Pro Git book','https://git-scm.com/book/en/v2','The full free Git book.']],
+q:[['Terminal sight','Use cd, ls, mkdir, cp, mv, rm and man to build a projects folder with src, data and docs subfolders, without touching the mouse.','Path Compass',['py1']],
+['Script scroll','Write a bash script with variables, an if and a for loop that renames every .csv in a folder to include today\'s date.','Command Rune'],
+['Pipe weaver','Use grep, sort, head and pipes to pull the 10 hottest readings out of your Sensor scroll CSV in one command line.','Pipe Coil',['py4']],
+['Version anchor','Put your Python projects under Git: init, add, commit, make a branch, change something, and merge it back.','Version Anchor'],
+['Cloud vault','Create a GitHub account and push your projects there with a README that explains how to run them.','Cloud Vault Key']],
+s:['Forge Star','One command, ./build.sh, that does your whole routine for you.',['Runs your Python tests and stops if any fail','Compiles your Arduino sketches with arduino-cli once you reach Copper Core','Zips a dated backup of the project','Commits and pushes with a message you pass in','Prints a clear summary in colour'],'Forge Star']},
+
+{id:'c',n:'Copper Core',l:'C on Arduino',t:2,c:'#ff8a4c',g:'C',time:'6 to 8 weeks',
+why:'C is the language of microcontrollers: the small chips inside motor drivers, 3D printers, drones and appliances. Arduino makes it friendly, and you can start in the free Wokwi simulator before you buy any hardware.',
+hw:[['Arduino Uno R3 (clone is fine)','$12–28'],['Starter kit: breadboard, LEDs, resistors, buttons, pot, servo','$35–55'],['HC-SR04 ultrasonic sensor','$3'],['TB6612FNG or L298N motor driver','$5–8'],['2WD robot car chassis with motors','$15–25'],['Battery pack (6×AA or 2S Li-ion)','$10']],
+res:[['Wokwi simulator','https://wokwi.com/','Run Arduino code in the browser with virtual parts.'],['Arduino docs','https://docs.arduino.cc/','Official tutorials and language reference.'],['Beej\'s Guide to C','https://beej.us/guide/bgc/','Free, friendly book on plain C.']],
+q:[['First blink','Blink the built-in LED, first in Wokwi, then on a real board. Change the timing to blink SOS in Morse code.','Pulse Ember',['py2']],
+['Button gate','Read a button with INPUT_PULLUP, debounce it in code, and toggle an LED on each press.','Input Gate'],
+['Analog eye','Read a potentiometer with analogRead, map it to 0 to 100%, and print it to the Serial Monitor.','Analog Eye'],
+['PWM heart','Fade an LED with analogWrite, then drive a DC motor through a motor driver and set its speed with the potentiometer.','PWM Heart'],
+['Servo joint','Sweep a servo from 0 to 180°, then make the potentiometer steer it like a joystick.','Servo Joint'],
+['Echo sense','Measure distance with the HC-SR04, wrap it in a function that returns centimetres, and light an LED when something is closer than 20 cm.','Echo Lens'],
+['Timekeeper','Replace every delay() with millis() timing so two LEDs blink at different rates while the sensor keeps reading. Add an interrupt on the button.','Clockwork Gear'],
+['Serial bridge','Send sensor readings from the Arduino over USB and use Python with pyserial to plot them live.','Serial Link',['py5']]],
+s:['Copper Star','An obstacle-avoiding robot car built from your own code.',['Ultrasonic sensor on a servo that scans left, centre and right','Two motors through a driver with speed control','A non-blocking loop: no delay() anywhere','Clear modes: cruise, stop, look around, turn, reverse','Streams its distance readings to your Python plotter'],'Copper Star']},
+
+{id:'cpp',n:'Gearwright',l:'C++ on ESP32',t:2,c:'#ffc845',g:'C++',time:'6 to 8 weeks',
+why:'C++ adds classes and structure to C, so bigger robots stay organised. The ESP32 is a fast, cheap board with Wi-Fi and Bluetooth, and it\'s what many real products use. This chapter is also where you build your first feedback controller.',
+hw:[['ESP32 dev board','$8–15'],['DC gear motors with encoders (pair)','$15–25'],['NEMA 17 stepper + TMC2209 or A4988 driver','$18–25'],['IR line sensor array (5 to 8 sensors)','$8–12'],['12 V 2 A power supply','$10']],
+res:[['learncpp.com','https://www.learncpp.com/','The best free C++ course. Read chapters as you need them.'],['Random Nerd Tutorials','https://randomnerdtutorials.com/','Huge library of ESP32 projects.'],['Understanding PID Control','https://www.mathworks.com/videos/series/understanding-pid-control.html','Short free video series that makes PID click.'],['Improving the Beginner\'s PID','http://brettbeauregard.com/blog/2011/04/improving-the-beginners-pid-introduction/','Builds a real PID step by step in Arduino code.']],
+q:[['Class blueprint','Rewrite your Copper Core motor code as a Motor class split into Motor.h and Motor.cpp, and drive two motors with two objects.','Class Blueprint',['c7','py6']],
+['Pointer needle','Learn references, pointers and arrays. Pass a sensor array to a function by reference and find its average, without using the String class.','Pointer Needle'],
+['State engine','Build a state machine with enum class and switch: a traffic light, then your robot\'s modes from Copper Core.','State Engine'],
+['Stepper coil','Drive a stepper motor with the AccelStepper library. Move to exact positions with acceleration, and home it against a limit switch.','Stepper Coil'],
+['Encoder wheel','Read a quadrature encoder with interrupts and calculate the wheel\'s RPM ten times a second.','Encoder Wheel'],
+['Radio crystal','Host a web page on the ESP32 with sliders that move a servo over Wi-Fi.','Radio Crystal'],
+['PID core','Write your own PID class with output limits and anti-windup. Hold a motor at a target RPM even when you press on the wheel.','PID Core']],
+s:['Gearwright Star','A PID line-following robot you tune from your phone.',['IR sensor array gives a position error from −1 to +1','Your PID class steers the two encoder motors','Kp, Ki and Kd adjustable live from the ESP32 web page','Logs error over time to Python so you can see the effect of tuning','Bonus: a self-balancing robot with an MPU6050'],'Gearwright Star']},
+
+{id:'ai',n:'Neural Forge',l:'AI + Machine Learning',sl:'AI / ML',t:3,c:'#6c8cff',g:'AI',time:'8 to 10 weeks',
+why:'This is where machines start to see and decide. You learn how data turns into a model, how neural networks learn, and how computer vision finds and identifies objects. Almost all modern AI work happens in Python, so your Serpent Works skills carry straight over.',
+hw:[['Your computer (training runs on free cloud GPUs)','$0'],['USB webcam, 1080p','$15–25'],['A box of small parts to photograph (bolts, nuts, blocks)','$0–10']],
+res:[['Kaggle Learn','https://www.kaggle.com/learn','Short free courses on pandas, ML and computer vision, with free GPU notebooks.'],['fast.ai Practical Deep Learning','https://course.fast.ai/','Free course that gets you training real image models in lesson one.'],['Neural networks by 3Blue1Brown','https://www.3blue1brown.com/topics/neural-networks','The clearest visual explanation of how a network learns.'],['PyTorch tutorials','https://pytorch.org/tutorials/','Official tutorials, start with "Learn the Basics".'],['scikit-learn tutorials','https://scikit-learn.org/stable/tutorial/','Classic machine learning with worked examples.'],['Ultralytics YOLO docs','https://docs.ultralytics.com/','Train and run object detectors on your own images.']],
+q:[['Data loom','Load your Sensor scroll CSV with pandas. Clean bad rows, group and average by hour, and plot it. Do the Kaggle pandas course alongside.','Data Loom',['py7']],
+['Model seed','Use scikit-learn to predict whether a motor is healthy from vibration features. Split train and test data, check the accuracy, and read the confusion matrix.','Model Seed'],
+['Contour eye','Use OpenCV on your webcam: convert to HSV, threshold one colour, find contours, and mark each block\'s centre point live on screen. No AI yet, just classic vision.','Contour Eye'],
+['Neural spark','Train a small neural network in PyTorch on handwritten digits (MNIST). Watch the loss fall, then make it overfit on purpose so you can see what overfitting looks like.','Neural Spark'],
+['Dataset crate','Collect about 200 photos of 3 or 4 kinds of object from the field you care about (parts, tools, produce, road signs), label them, and fine-tune a pretrained CNN such as MobileNet on them with transfer learning.','Dataset Crate'],
+['Detector core','Draw bounding boxes on your photos and train a YOLO detector. Run it live on the webcam so it boxes and names every object it sees.','Detector Core']],
+s:['Neural Star','An AI vision station that makes hardware react to what it sees.',['Webcam station that names each object and its confidence','Flags bad items: a defect, a wrong colour, a missing piece','Sends its verdict over serial to your Arduino, which lights an LED or moves a servo','Logs every result to CSV, with a pandas report','A short note on where the model fails and why'],'Neural Star']},
+
+{id:'mat',n:'Model Lab',l:'MATLAB + Simulink',t:3,c:'#ff6fa8',g:'M',time:'3 to 4 weeks',
+why:'Engineers simulate before they build. MATLAB and Simulink are the industry standard for modelling motors and tuning controllers, and you\'ll meet them in almost every mechatronics course and job.',
+hw:[['MATLAB license (student or home; Onramps are free)','$0–150'],['GNU Octave: free MATLAB-like scripting, no Simulink','$0'],['Your encoder motor from Gearwright','owned']],
+res:[['MATLAB Academy Onramps','https://matlabacademy.mathworks.com/','Free MATLAB, Simulink and Control Design Onramps, about 2 hours each.'],['Control Tutorials (U. Michigan)','https://ctms.engin.umich.edu/CTMS/','Worked DC motor examples with MATLAB and Simulink.'],['GNU Octave','https://octave.org/','Free alternative for scripting practice.']],
+q:[['Matrix onramp','Complete the free MATLAB Onramp.','Matrix Shard',['py5']],
+['Plot prism','Redo your Plot lens motor curve as a MATLAB script, then compare how it felt against Python.','Plot Prism'],
+['Block wire','Complete the free Simulink Onramp.','Block Wire'],
+['Motor model','Model a DC motor from its electrical and mechanical equations, both as a transfer function and as Simulink blocks, following the Michigan DC motor tutorial.','Motor Model'],
+['Tuning fork','Close the loop with a PID block, use the Tune button, and read off overshoot and settling time. Explain what each gain changed.','Tuning Fork'],
+['Twin mirror','Record a real step response from your encoder motor, then adjust the model until simulation and reality match.','Twin Mirror',['cpp5']]],
+s:['Model Star','A digital twin: tune a motor position controller in Simulink, then run it on the real motor.',['Simulink model of your actual motor, fitted to real data','PID gains tuned in simulation to under 5% overshoot','The same gains loaded into your Gearwright PID class','Real and simulated responses plotted on one chart','A short write-up of why they differ'],'Model Star']},
+
+{id:'plc',n:'Relay Works',l:'Ladder Logic + Structured Text',t:3,c:'#a98bff',g:'LD',time:'3 to 4 weeks',
+why:'PLCs run nearly every factory, conveyor and packaging line. Ladder Logic looks like electrical relay diagrams so electricians can read it, and Structured Text is its text-based sibling. OpenPLC is free and turns your Arduino or ESP32 into a real PLC.',
+hw:[['Your Arduino Uno or ESP32','owned'],['4-channel relay module','$6'],['Push buttons, mushroom E-stop, indicator lamps','$10–15'],['Small conveyor: DIY belt, rollers, geared motor','$10–20'],['TCS34725 colour sensor or IR break-beam','$5–8']],
+res:[['OpenPLC','https://autonomylogic.com/','Free PLC editor and runtime that targets Arduino, ESP32 and Raspberry Pi.'],['OpenPLC Editor on GitHub','https://github.com/Autonomy-Logic/openplc-editor','Downloads and release notes.'],['PLC Academy','https://www.plcacademy.com/','Free beginner articles on ladder logic and Structured Text.']],
+q:[['Rung plate','Install the OpenPLC Editor. Learn contacts, coils and rungs, and simulate a lamp that lights while a button is held.','Rung Plate',['c2']],
+['Latch relay','Build the classic start/stop seal-in circuit for a motor, with a normally closed E-stop that always wins.','Latch Relay'],
+['Timer cog','Use TON and TOF timers: a motor that starts 3 seconds after a warning lamp flashes.','Timer Cog'],
+['Counter drum','Count parts passing a sensor with CTU and trigger a "box full" output every 5 parts.','Counter Drum'],
+['ST scroll','Rewrite a traffic light sequence in Structured Text and compare it with the ladder version.','ST Scroll'],
+['I/O bridge','Upload your program to the Arduino with OpenPLC and wire real buttons, lamps and a relay to it.','I/O Bridge']],
+s:['Relay Star','A conveyor sorting station run entirely by PLC logic.',['Belt motor through a relay, with start, stop and E-stop','Sensor detects each part and a counter tracks the batch','Servo or solenoid pushes rejects off the belt','Main sequence in ladder, sorting rules in a Structured Text block','Fault lamp and safe stop if a part jams'],'Relay Star']},
+
+{id:'gc',n:'Toolpath Guild',l:'G-code',t:3,c:'#a6e05a',g:'G',time:'2 to 3 weeks',
+why:'G-code is the language of CNC mills, laser cutters and 3D printers: a list of moves like "go to X10 Y20". Reading and generating it lets you control any machine that moves along axes, and later your robot arm.',
+hw:[['CNC shield + 2 stepper drivers (fits your Uno)','$10–15'],['2 more NEMA 17 steppers','$20'],['Pen plotter frame (printed, laser-cut or old DVD drives)','$0–30'],['Or: any 3D printer you can already use','owned']],
+res:[['NC Viewer','https://ncviewer.com/','Paste G-code and watch the toolpath in 3D, in your browser.'],['Marlin G-code reference','https://marlinfw.org/meta/gcode/','What every command does on a 3D printer.'],['GRBL wiki','https://github.com/gnea/grbl/wiki','Firmware that turns an Arduino into a CNC controller.'],['Universal Gcode Sender','https://winder.github.io/ugs_website/','Free app to stream G-code to GRBL.']],
+q:[['Axis pin','Learn G0, G1, G21, G90 and G91. Hand-write G-code for a square and a triangle, and check them in NC Viewer.','Axis Pin',['py2']],
+['Arc gauge','Add G2 and G3 arcs and draw a smiley face.','Arc Gauge'],
+['Slicer lens','Open a G-code file from a 3D printer slicer and find the homing, heating and extrusion commands.','Slicer Lens'],
+['Path generator','Write a Python script that generates G-code for polygons, spirals and a grid of circles.','Path Generator',['py6']],
+['Plotter frame','Build a pen plotter: Arduino + CNC shield + two steppers + a servo pen lift. Flash GRBL and stream drawings with Universal Gcode Sender.','Plotter Frame',['c5']]],
+s:['Toolpath Star','A pen plotter that draws art your Python code generates.',['Python turns an image into hatch lines or a single continuous line','Output is optimised to reduce pen-up travel','Homing and soft limits so it can\'t crash','Draw a signed piece you\'d actually hang up','Bonus: plot your Arm Simulator\'s paths'],'Toolpath Star']},
+
+{id:'ed',n:'Edge Mind',l:'Edge AI + Robot Learning',sl:'Edge AI + RL',t:4,c:'#3ce0a0',g:'Edge',time:'6 to 8 weeks',
+why:'Real robots can\'t always send video to a big PC. Edge AI shrinks a model until it runs on a Raspberry Pi or even a microcontroller, right inside the machine. Reinforcement learning goes further: the robot teaches itself a skill by trial and error, usually in simulation first.',
+hw:[['Raspberry Pi 5 (4 GB) + cooler + power supply','$75–95'],['Raspberry Pi Camera Module 3','$25'],['ESP32-CAM board','$8–12'],['Optional: NVIDIA Jetson Orin Nano Super for serious vision','about $250']],
+res:[['Raspberry Pi documentation','https://www.raspberrypi.com/documentation/','Setup, camera and headless SSH guides.'],['Edge Impulse docs','https://docs.edgeimpulse.com/','Free TinyML platform: collect data, train and deploy to ESP32 and Arduino.'],['Hugging Face Deep RL course','https://huggingface.co/learn/deep-rl-course','Free hands-on course in reinforcement learning.'],['Gymnasium','https://gymnasium.farama.org/','Standard simulated environments for training agents.'],['Stable-Baselines3','https://stable-baselines3.readthedocs.io/','Ready-made RL algorithms like PPO.']],
+q:[['Edge node','Set up a Raspberry Pi 5 headless over SSH with a Python virtual environment, run your Detector core model on it, and measure frames per second.','Edge Node',['ai6','sh4']],
+['Quant crystal','Export your model to ONNX or TFLite, quantize it to int8, and compare its size, speed and accuracy before and after.','Quant Crystal'],
+['Tiny mind','With Edge Impulse, train a tiny model that spots abnormal motor vibration from an IMU and runs on an ESP32 with no PC at all.','Tiny Mind',['cpp5']],
+['Camera eye','Run image classification on an ESP32-CAM, or stream it to the Pi for detection, and compare the two approaches.','Camera Eye'],
+['Policy core','Train a PPO agent with Stable-Baselines3 to balance CartPole in Gymnasium, then try a simulated robot arm reaching task.','Policy Core'],
+['Reward signal','Simulate your line follower, let RL learn to steer it, and compare the learned policy with your hand-tuned PID from Gearwright.','Reward Signal',['cpp7']]],
+s:['Edge Star','A robot car with its own AI brain.',['Pi 5 and camera ride on your Copper Core car','A quantized detector runs on board at 10+ frames per second','The car drives toward one object type and avoids another','The ESP32 still runs low-level motor PID, and the Pi sends it targets','A TinyML vibration model warns when a motor starts failing'],'Edge Star']},
+
+{id:'asm',n:'Bare Metal',l:'AVR Assembly',t:4,c:'#c9cbe0',g:'ASM',time:'2 to 3 weeks',
+why:'Assembly is what the chip actually runs. You rarely write whole programs in it, but knowing it lets you write very fast interrupt routines, debug strange timing bugs and understand what your C really does.',
+hw:[['Your Arduino Uno (ATmega328P)','owned'],['4-digit 7-segment display or a few LEDs','$3']],
+res:[['Compiler Explorer','https://godbolt.org/','See the assembly your C turns into. Pick an AVR gcc compiler.'],['avr-libc docs','https://www.nongnu.org/avr-libc/','Registers, inline assembly and the C library for AVR chips.'],['Nand2Tetris','https://www.nand2tetris.org/','Free course building a computer from logic gates up to assembly.']],
+q:[['Register key','Learn DDRB, PORTB and PINB. Blink an LED in C by writing to the port registers directly, without digitalWrite.','Register Key',['c7']],
+['Opcode chip','Blink an LED in pure AVR assembly using a .S file inside an Arduino project.','Opcode Chip'],
+['Cycle counter','Write a delay loop and count its clock cycles at 16 MHz to make it exactly 1 ms. Check it with millis().','Cycle Counter'],
+['Disassembly lens','Paste your C blink into Compiler Explorer and match each line of C to its instructions.','Disassembly Lens'],
+['Interrupt vector','Set up Timer1 registers by hand to fire an interrupt at exactly 1 kHz, with the handler in assembly.','Interrupt Vector']],
+s:['Bare Metal Star','A reaction-time game whose core is hand-written assembly.',['A random delay, then an LED lights','A timer interrupt measures your reaction in milliseconds','Score shown on a 7-segment display','Best score stored in EEPROM','Compare the code size against a plain C version'],'Bare Metal Star']},
+
+{id:'hdl',n:'Gate Foundry',l:'Verilog / VHDL',t:4,c:'#f2a7ff',g:'HDL',time:'4 to 6 weeks',
+why:'Verilog and VHDL don\'t describe steps, they describe circuits. FPGAs built from them handle jobs too fast for a microcontroller, like reading many encoders at once or making perfect motor pulses. Verilog is easier to start with, and VHDL is common in Europe and aerospace.',
+hw:[['Nothing at first: HDLBits and EDA Playground run in the browser','$0'],['Optional: Sipeed Tang Nano 9K FPGA board','$15–25']],
+res:[['HDLBits','https://hdlbits.01xz.net/','Bite-size Verilog puzzles checked instantly in the browser.'],['EDA Playground','https://www.edaplayground.com/','Simulate Verilog and VHDL and view waveforms online.'],['Nandland','https://nandland.com/','Beginner FPGA tutorials in both Verilog and VHDL.'],['Lushay Labs','https://learn.lushaylabs.com/','Step-by-step Tang Nano 9K series with open-source tools.']],
+q:[['Gate gem','Finish the HDLBits Getting Started and Basics sections: wires, AND, OR, NOT, XOR.','Gate Gem',['c7']],
+['Mux prism','Build a multiplexer, a 4-bit adder and a 7-segment decoder.','Mux Prism'],
+['Flip-flop core','Build flip-flops, a counter and a clock divider that turns 27 MHz into 1 Hz.','Flip-Flop Core'],
+['Waveform lens','Write a testbench in EDA Playground and read the waveform to prove your counter works.','Waveform Lens'],
+['FSM lattice','Write a traffic light as a finite state machine in Verilog, then read the same design in VHDL.','FSM Lattice'],
+['Silicon wafer','Flash a blink design onto a Tang Nano 9K with the open-source toolchain. You can skip this one if you\'re staying in simulation.','Silicon Wafer']],
+s:['Foundry Star','An FPGA motor co-processor.',['Quadrature decoder that counts encoder ticks with no missed pulses','Hardware PWM generator with 8-bit duty cycle','Values exchanged with your ESP32 over SPI or UART','A full testbench for each module','Shown working in simulation, and on the board if you have one'],'Foundry Star']},
+
+{id:'rs',n:'Oxide Works',l:'Rust',t:4,c:'#ef5f45',g:'Rs',time:'4 to 6 weeks',
+why:'Rust is as fast as C but the compiler stops whole classes of memory bugs before your code ever runs. That\'s why it is growing in safety-critical and embedded work, and it\'s ideal for a watchdog that must never crash.',
+hw:[['Raspberry Pi Pico or Pico W','$4–7'],['MPU6050 IMU or a temperature sensor','$4']],
+res:[['The Rust Book','https://doc.rust-lang.org/book/','The official free book.'],['Rustlings','https://rustlings.rust-lang.org/','Small exercises that fix broken code as you learn.'],['Embedded Rust Book','https://docs.rust-embedded.org/book/','Rust on microcontrollers.'],['Embassy','https://embassy.dev/','Async framework for embedded Rust, supports the Pico.']],
+q:[['Borrow seal','Read Rust Book chapters 1 to 4, make a project with cargo new, and understand ownership and borrowing.','Borrow Seal',['cpp2']],
+['Oxide ingot','Work through the Rustlings exercises.','Oxide Ingot'],
+['Enum gear','Rewrite your Python unit converter in Rust with structs, enums, match and Result for errors.','Enum Gear'],
+['Trait rune','Define an Actuator trait and implement it for simulated Servo and Stepper types.','Trait Rune'],
+['Embedded spark','Blink the Pico\'s LED with embedded Rust using Embassy, then read a button.','Embedded Spark']],
+s:['Oxide Star','A Pico sensor logger that doubles as a safety watchdog.',['Async tasks reading a sensor at a fixed rate','Data streamed over USB serial to your Python dashboard','Watches a heartbeat pin and cuts a relay if it stops','Hardware watchdog timer resets the Pico if it ever hangs','No unsafe blocks in your own code'],'Oxide Star']},
+
+{id:'jl',n:'Julia Reactor',l:'Julia',t:4,c:'#7fe0ff',g:'Jl',side:1,time:'about 2 weeks',
+why:'Side chapter. Julia is a modern language for fast simulation and scientific computing, a free alternative to MATLAB for modelling physical systems.',
+hw:[['Computer only','$0']],
+res:[['Julia learning hub','https://julialang.org/learning/','Official free courses and tutorials.'],['DifferentialEquations.jl','https://docs.sciml.ai/DiffEqDocs/stable/','Simulate anything described by equations of motion.'],['ModelingToolkit','https://docs.sciml.ai/ModelingToolkit/stable/','Build physical models from components.']],
+q:[['Julia spark','Install Julia, try the REPL, and rewrite your Parts ledger in Julia.','Julia Spark',['py7']],
+['ODE flask','Simulate a mass-spring-damper with DifferentialEquations.jl.','ODE Flask'],
+['Plot flux','Plot and animate the result with Plots.jl.','Plot Flux'],
+['Acausal lattice','Build a DC motor model from components with ModelingToolkit.','Acausal Lattice']],
+s:['Reactor Star','An animated inverted pendulum on a cart.',['Equations of motion of a cart-pole','A controller (PID or LQR) that keeps it upright','An animation of it recovering from a push','Compare with the same model in Simulink'],'Reactor Star']},
+
+{id:'lv',n:'Wire Bench',l:'LabVIEW',t:4,c:'#ffb08a',g:'LV',side:1,time:'about 2 weeks',
+why:'Side chapter. LabVIEW is graphical: you wire blocks instead of typing. It\'s widely used for test benches and lab measurement. The Community Edition is free for non-commercial use.',
+hw:[['Your Arduino from Copper Core','owned']],
+res:[['LabVIEW Community Edition','https://www.ni.com/en/shop/labview/select-edition/labview-community-edition.html','Free download for personal, non-commercial use.'],['NI Learning Center','https://learn.ni.com/','Official LabVIEW lessons.']],
+q:[['Dataflow wire','Install LabVIEW Community. Build a front panel with a knob and gauge and learn how dataflow decides what runs.','Dataflow Wire',['c8']],
+['Shift register','Use a while loop, a chart and a shift register to show a running average.','Shift Register'],
+['VISA port','Read your Arduino\'s serial data into a live LabVIEW chart.','VISA Port'],
+['Bench logger','Use the state machine template to log readings to a file on command.','Bench Logger']],
+s:['Bench Star','A motor test bench dashboard.',['Sweeps the motor through PWM levels automatically','Plots speed against PWM from the encoder','Pass/fail limits with clear indicators','Saves a dated CSV test report'],'Bench Star']}
+];
+
+const MEGA=[
+['Mechanism','Design and build the physical machine and its actuators, driven by motor classes you write in C++.','Mechanism',['cppS']],
+['Machine logic','Give the machine modes, sequences and interlocks (idle, run, fault, stop), written as PLC logic or a C++ state machine.','Logic Layer',['plcS']],
+['AI perception','Collect data from the machine\'s own camera or sensors and train a model that understands what is around it.','Perception Model',['pyS','aiS']],
+['Edge brain','Run that model on board in real time with no PC attached, and add a small model that predicts the machine\'s own faults.','Edge Brain',['edS']],
+['Control','Model the machine\'s dynamics, tune its controllers in simulation, and run the same gains on the real hardware.','Control Core',['matS']],
+['Motion','Plan smooth motion with waypoints, trajectories and speed limits, the G-code way of thinking applied to any machine.','Path Planner',['gcS']],
+['Precision sensing','Capture fast signals in FPGA hardware so no encoder tick or sensor sample is ever missed.','Precision Core',['hdlS']],
+['Hard real-time','Write the single most timing-critical routine in assembly and prove its timing with a scope or logic analyzer.','Pulse Engine',['asmS']],
+['Guardian','An independent Rust watchdog puts the machine in a safe state if anything stalls or leaves its limits.','Guardian Seal',['rsS']],
+['Ship it','One repo, one build command, a README, an architecture diagram, and a video of the machine doing its job 20 times in a row.','Release Seal',['shS']]
+];
+const CAPS={
+tc:{n:'Telepresence Centaur',mine:1,b:'Your design. You wear a sensor suit and a VR headset, and a six-legged robot with a humanoid upper body copies you as you walk on a roller mat.',demo:'Walks across a room and hands someone an object while you drive it entirely from the suit and headset',
+ ex:['A hexapod or quadruped base carrying a humanoid torso with two arms, hands and a pan-tilt head.','Modes for calibrate, mirror, walk, hold pose and safe sit-down, with a dead-man switch in your hand.','A model fuses the suit\'s IMUs into one clean full-body pose and removes noise and drift.','Pose fusion runs on the suit\'s microcontroller and the gait policy runs on the robot, with no PC in the loop.','Joint PID on every servo, plus inverse kinematics so the robot\'s hand lands where yours does even though its arm is a different size.','Your steps on the mat become speed and turn commands, and the gait controller turns them into leg trajectories.','The FPGA reads the mat\'s roller encoders and the fast IMUs without dropping a sample.','Tightly timed servo pulses for 30 or more servos at once.','If the network lags, video drops or a joint overheats, the robot freezes and sits down safely.','Video of you walking the robot across a room and handing someone an object, filmed from both sides.'],
+ hw:[['IMUs for the suit (BNO085 class, 10 to 15)','$150–250'],['Flex-sensor gloves','$40–80'],['Servos for hands, arms, neck and legs','$300–900'],['Stereo cameras + VR viewer','$80–300'],['Roller mat (DIY to motorised)','$50–3,000+'],['Waist harness or ring','$50–100']],
+ safe:'Always wear a waist harness or stand in a ring on the mat while using the headset. Keep a dead-man switch in your hand so the robot stops when you let go. Limit servo torque near people, and stop if you feel motion sick.'},
+fac:{n:'Smart factory cell',b:'A robot arm uses AI vision to pick, inspect and sort parts off a conveyor.',demo:'Sorts 20 mixed parts in a row with no help',
+ ex:['A 3 or 4 axis arm with a gripper, beside a small conveyor.','The PLC runs the conveyor and signals the arm when a part arrives.','A detector names each part and flags defects.','A Pi runs vision at the cell, and a TinyML model watches the belt motor.','Inverse kinematics and joint PID, tuned in Simulink.','Pick-and-place moves as G-code style waypoints.','The FPGA reads the joint and belt encoders.','An assembly interrupt makes smooth stepper pulses.','Cuts motor power if a heartbeat stops or the e-stop is hit.','Video of 20 parts sorted in a row.'],
+ hw:[['3 or 4 axis arm kit with MG996R servos, or 3D-printed','$40–90'],['Conveyor from Relay Works','owned'],['5 V 10 A servo supply','$15'],['Camera from the AI chapters','owned']],
+ safe:'Keep hands out of the arm\'s reach while it runs, and test the e-stop before every session.'},
+amr:{n:'Autonomous mobile robot',b:'A warehouse-style robot that maps a room, plans routes and delivers items on its own.',demo:'Makes 20 deliveries between rooms with no help',
+ ex:['A differential-drive chassis with encoder motors, a bumper and a 2D lidar.','Modes for idle, mapping, delivering, docking and fault.','A camera model spots people, signs and obstacles the lidar misses.','The onboard Pi runs perception and mapping with no laptop.','Wheel speed PID and a heading controller, tuned from a motor model.','Routes between named stops, slowing down near people.','The FPGA counts both wheel encoders for exact odometry.','An assembly interrupt reads the bumper and stops the motors in microseconds.','Stops the robot if lidar data or the heartbeat goes quiet.','Video of 20 deliveries between rooms.'],
+ hw:[['Chassis with encoder gear motors and a caster','$40–70'],['2D lidar (LD19 or RPLIDAR A1 class)','$70–100'],['3S Li-ion pack, charger, buck converter','$40–60'],['Bumper switches + stop button','$10']],
+ safe:'Keep the speed low around people, and fit a big physical stop button on top.'},
+drone:{n:'Autonomous drone',b:'A quadcopter that holds its position, flies waypoint missions and spots targets from the air.',demo:'Flies the same autonomous mission 20 times and lands on target',
+ ex:['A 250 to 450 mm quadcopter frame with motors, ESCs and a flight controller.','Flight modes: disarmed, armed, hover, mission, return home and land.','A downward camera model detects landing pads or targets.','A companion computer runs detection in flight.','Attitude and altitude PID, modelled in Simulink before the first flight.','Waypoint missions written like G-code moves in 3D.','The FPGA captures IMU and ESC signals at high speed.','Assembly-level timing for the motor output loop.','A failsafe lands the drone if the radio link or battery drops.','Video of an autonomous mission flown 20 times.'],
+ hw:[['Frame, 4 motors, 4 ESCs, propellers','$80–120'],['Flight controller, or your own ESP32 board','$40–80'],['LiPo battery + safe charger','$50–70'],['Radio transmitter + receiver','$40–70']],
+ safe:'Take the propellers off for all bench testing, fly only in open areas, and follow your local drone rules. In the US that means registering drones over 250 g and taking the free TRUST test.'},
+exo:{n:'Assistive exoskeleton',b:'A powered elbow or hand brace that reads muscle signals and helps a joint move.',demo:'Assists 20 lifts smoothly, first on a dummy arm and then on your own',
+ ex:['A 3D-printed elbow or hand brace with a geared motor or servo at the joint.','Modes for off, assist, resist and fault, with a mechanical hard stop.','A model reads EMG muscle signals and predicts the movement you intend.','The model runs on a microcontroller in real time.','Torque or position control, tuned on a model of the arm and brace.','Smooth, rate-limited motion profiles so it never jerks.','The FPGA samples EMG and the joint encoder at high speed.','An assembly interrupt runs the fastest current-limit check.','Cuts power if torque, angle or current leaves safe limits.','Video of 20 assisted lifts.'],
+ hw:[['EMG muscle sensor kit','$40–60'],['High-torque servo or geared motor with encoder','$40–100'],['3D-printed braces + straps','$10–30'],['Current sensor + Li-ion pack','$30–40']],
+ safe:'Never run new code on your body first. Use a dummy limb, mechanical hard stops and a low current limit.'}
+};
+const CAPICON={tc:'<circle cx="30" cy="8" r="5"/><path d="M30 13 V30 M30 18 L20 26 M30 18 L40 24" fill="none" stroke-width="4" stroke-linecap="round"/><ellipse cx="26" cy="32" rx="16" ry="5"/><path d="M12 32 L6 44 M20 34 L16 46 M32 34 L36 46 M40 32 L46 44" fill="none" stroke-width="3" stroke-linecap="round"/>',fac:'<rect x="6" y="38" width="20" height="6" rx="2"/><path d="M16 38 L14 22 L34 14" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M34 14 L40 22 M34 14 L42 12" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="28" y="38" width="16" height="4" rx="2"/>',
+amr:'<rect x="6" y="18" width="36" height="18" rx="4"/><circle cx="14" cy="38" r="5"/><circle cx="34" cy="38" r="5"/><rect x="20" y="10" width="8" height="8" rx="4"/>',
+drone:'<path d="M12 12 L36 36 M36 12 L12 36" stroke-width="4" fill="none"/><circle cx="12" cy="12" r="7" fill="none" stroke-width="3"/><circle cx="36" cy="12" r="7" fill="none" stroke-width="3"/><circle cx="12" cy="36" r="7" fill="none" stroke-width="3"/><circle cx="36" cy="36" r="7" fill="none" stroke-width="3"/><rect x="19" y="19" width="10" height="10" rx="2"/>',
+exo:'<path d="M8 10 L22 26 L40 20" fill="none" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="26" r="6"/><rect x="10" y="12" width="8" height="5" rx="2" transform="rotate(48 14 14)"/><rect x="30" y="19" width="8" height="5" rx="2" transform="rotate(-18 34 21)"/>'};
+
+
+const ORDER=['py','sh','c','cpp','ai','mat','plc','gc','ed','asm','hdl','rs','jl','lv'];
+const Q={}; // id -> {ch,i,title,item,req[],star}
+CH.forEach(ch=>{
+  ch.q.forEach((q,i)=>{const id=ch.id+(i+1);Q[id]={ch,id,i,title:q[0],d:q[1],item:q[2],req:[...(i?[ch.id+i]:[]),...(q[3]||[])]};});
+  Q[ch.id+'S']={ch,id:ch.id+'S',star:1,title:ch.s[0],item:ch.s[3],req:ch.q.map((_,i)=>ch.id+(i+1))};
+});
+const megaCh={id:'m',n:'Capstone machine',c:'#ff9ecb'};
+MEGA.forEach((m,i)=>{Q['m'+(i+1)]={ch:megaCh,id:'m'+(i+1),i,title:m[0],d:m[1],item:m[2],req:[...(i?['m'+i]:[]),...m[3]]};});
+Q.mS={ch:megaCh,id:'mS',star:1,title:'Mega Star: Your capstone machine',item:'Mega Star',req:MEGA.map((_,i)=>'m'+(i+1))};
+const ULT=[
+['Sprint zero','Plan your build in two-week sprints on a GitHub Projects board. Write the requirements, a first bill of materials (BOM) and a risk list before you buy anything.','Project Charter',['mS']],
+['CAD the machine','Design the whole machine in Fusion 360 (free for personal use) as an assembly with working joints and no parts that collide.','CAD Assembly',['u1']],
+['Drawings + GD&T','Make full engineering drawings with tolerances and GD&T for every machined part, then take the CSWA exam to prove it.','GD&T Stamp',['u2']],
+['Make the parts','3D print brackets and covers, and machine at least two aluminium parts on a mill or lathe at a makerspace. Check them against your drawings with calipers.','Machined Parts',['u3']],
+['Custom controller PCB','In KiCad, design a board with your microcontroller, motor drivers, a CAN transceiver and protected power input. Order it, solder it, and debug it with an oscilloscope.','Controller PCB',['u1','cppS']],
+['Panel + safety circuit','Build a 24 V DIN-rail panel with wiring diagrams. Add an e-stop through a safety relay, guarding around moving parts, and a written lockout/tagout procedure that follows NFPA 79 principles.','Safety Circuit',['u1','plcS']],
+['Fluid power + drives','Learn pneumatics with a solenoid valve and cylinder, and run a 3-phase motor from a small VFD. The VFD runs on mains voltage, so have an experienced adult or instructor check your wiring first.','Air + Drive',['u6']],
+['Industrial sensors','Wire and calibrate the sensors industry relies on: encoders, limit switches, an inductive proximity sensor, and a load cell through an HX711 board.','Sensor Suite',['u5']],
+['Fieldbus link','Use I2C and SPI on your board, CAN between controllers, and Modbus to a PLC. Capture and decode the traffic with a logic analyzer.','Fieldbus Link',['u5','u6']],
+['PLC + HMI + SCADA','A PLC runs the machine\'s sequence. A touchscreen HMI gives start, stop, modes and an alarm list, and an overview screen monitors it like SCADA.','HMI Panel',['u9']],
+['ROS 2 robot','Describe your machine in URDF, plan its motion with MoveIt 2 (arms) or Nav2 (mobile robots), and run it through ros2_control with PID gains you model in MATLAB first.','ROS Robot',['u4','matS']],
+['Industrial robot programming','Learn how industrial arms are taught: jog, record named points, then write a pick-and-place program with positions, registers and I/O waits, on a simulator or your own arm.','Teach Points',['u11']],
+['AI in production','Grade output quality with vision, and predict faults from real vibration and current data collected from your own machine.','Smart Grader',['aiS','edS']],
+['Linux, Docker, MQTT, cloud','Run every service in Docker Compose on a Pi, publish over MQTT, and stream to a live cloud dashboard you can check from your phone.','Cloud Bridge',['edS','shS']],
+['SQL traceability','Log every cycle with its result, measurements, timing and faults in PostgreSQL or SQLite. Write queries for yield, downtime and OEE.','Trace Ledger',['u14']],
+['Tests + CI','Write unit tests for the Python and firmware, add a hardware-in-the-loop smoke test, and run them all on GitHub Actions on every push.','CI Pipeline',['u14','shS']],
+['Root-cause run','Run 500 cycles. Log every failure, do a 5 Whys or fishbone analysis on the top three, and fix them. Finish the README, wiring diagrams and final BOM.','Field Report',['u10','u12','u13','u15','u16','u7','u8']],
+['Show it off','Make a portfolio video and write-up, and earn a PLC certificate to go with your CSWA.','Portfolio Reel',['u17']]
+];
+const ultCh={id:'u',n:'The Pro Build',c:'#c4b5ff',s:['Ultimate Star','A machine you designed, built, programmed, tested and documented to professional standard.',['Runs its job for hundreds of cycles with no one touching it','Industrial stack: PLC, HMI, fieldbuses, ROS 2, industrial sensors and drives','Every cycle traceable in SQL and visible live from the cloud','Passes your own safety review: e-stop, guarding, lockout/tagout','Portfolio video, documentation, CSWA and a PLC certificate']]};
+ULT.forEach((u,i)=>{Q['u'+(i+1)]={ch:ultCh,id:'u'+(i+1),i,title:u[0],d:u[1],item:u[2],req:u[3]};});
+Q.uS={ch:ultCh,id:'uS',star:1,title:'Ultimate Star: The Pro Build',item:'Ultimate Star',req:ULT.map((_,i)=>'u'+(i+1))};
+const ALL=Object.keys(Q);
+const STARS=ALL.filter(k=>Q[k].star);
+const TC=[
+['Sensor suit','IMUs on your upper arms, forearms, hands, thighs, shins, torso and head, plus flex-sensor gloves. Stream them over Wi-Fi to Python and drive a live 3D stick figure of yourself.','Pose Suit',['py5','c8'],'Smooth noise and drift, and calibrate the suit to each wearer\'s body.','$200–350'],
+['Robot hand','3D-printed, tendon-driven fingers on servos that copy your glove in real time.','Mimic Hand',['tc1','cS'],'Learn the mapping from raw flex readings to finger angles instead of hand-tuning it.','$60–150'],
+['Arm with IK','A 5 or 6 joint servo arm that mirrors your whole arm, using inverse kinematics to scale your motion to its own size.','Mirror Arm',['tc2','py7','cpp7'],'Predict your next 100 ms of motion to hide network and servo lag.','$150–350'],
+['Vision headset','Stereo cameras on a pan-tilt neck that follows your head, streamed with low latency to a phone-in-headset viewer, then to a custom headset with two small displays and lenses.','Stereo Eyes',['tc1','cpp6'],'Predictive head tracking so the view keeps up with you, which cuts motion sickness.','$80–300'],
+['Upper body','Torso, two arms, two hands and the head on a fixed stand, all mirroring you at once.','Upper Body',['tc3','tc4'],'Self-collision checks and smoothing so the arms never hit each other or the head.','$300–600'],
+['Legged base','Start in simulation (MuJoCo or Isaac Sim): get a hexapod walking with a tripod gait, then train a gait policy with reinforcement learning. Then build a real hexapod or small quadruped that takes speed and turn commands.','Legged Base',['tc5','ed5'],'An RL gait policy keeps the robot upright even when the heavy torso leans.','$300–1,000'],
+['Mat + full integration','Walk in place on a roller mat. Your steps drive the gait, your hips set body lean and height, your arms, hands and head drive the upper body, and you see through the robot\'s eyes.','Centaur Link',['tc6','m9'],'Fuse the mat, suit and headset into one signal of what you intend to do.','$100–3,000+']
+];
+const tcCh={id:'tc',n:'Telepresence Centaur',c:'#7cf0e0'};
+TC.forEach((t,i)=>{Q['tc'+(i+1)]={ch:tcCh,id:'tc'+(i+1),i,title:t[0],d:t[1],item:t[2],req:t[3],ai:t[4],cost:t[5]};});
+const tcIds=TC.map((_,i)=>'tc'+(i+1));
+
+const KEY='mechaQuestBook.v1';
+let S={done:{},sb:false,t:0,cap:'fac'};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.done)S=v;}catch(e){}
+const $=id=>document.getElementById(id);
+if(!S.capv){S.cap='tc';S.capv=1;}
+if(!CAPS[S.cap])S.cap='tc';
+const isDone=id=>!!S.done[id];
+const locked=id=>!S.sb&&!isDone(id)&&Q[id].req.some(r=>!isDone(r));
+const chip=(id,own)=>{const q=Q[id];return `<span class="chip${q.star?' s':''}${own===false?' no':''}" style="--m:${q.ch.c}">${q.item}</span>`};
+const chProg=ids=>{const d=ids.filter(isDone).length;return [d,ids.length]};
+const chIds=ch=>[...ch.q.map((_,i)=>ch.id+(i+1)),ch.id+'S'];
+const megaIds=[...MEGA.map((_,i)=>'m'+(i+1)),'mS'];
+const ultIds=[...ULT.map((_,i)=>'u'+(i+1)),'uS'];
+
+function tree(){
+  const P={py:[110,230],sh:[110,560],c:[330,210],cpp:[330,500],ai:[550,120],mat:[550,300],plc:[550,480],gc:[550,660],ed:[770,80],asm:[770,200],hdl:[770,320],rs:[770,440],jl:[770,560],lv:[770,680]};
+  const E=[['py','ai'],['ai','ed'],['cpp','ed'],['py','sh'],['py','c'],['c','cpp'],['py','mat'],['cpp','mat'],['c','plc'],['py','gc'],['c','gc'],['c','asm'],['c','hdl'],['cpp','rs'],['py','jl'],['c','lv']];
+  const MX=965,MY=380;
+  const hex=(x,y,r)=>[0,1,2,3,4,5].map(k=>{const a=Math.PI/3*k;return (x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');
+  const curve=(a,b)=>{const mx=(a[0]+b[0])/2;return `M${a[0]},${a[1]} C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}`};
+  let s=`<svg viewBox="0 0 1180 770"><defs><radialGradient id="ug"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#c4b5ff"/><stop offset="1" stop-color="#7fe0ff"/></radialGradient></defs><defs><radialGradient id="mg"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ff9ecb"/><stop offset="1" stop-color="#ff6b5b"/></radialGradient></defs>`;
+  [['Tier 1',110],['Tier 2',330],['Tier 3',550],['Tier 4',770]].forEach(([t,x])=>s+=`<text class="tier" x="${x}" y="22" text-anchor="middle">${t}</text>`);
+  s+=`<text class="tier" x="${MX}" y="22" text-anchor="middle">Mega Star</text><text class="tier" x="1100" y="22" text-anchor="middle">Ultimate</text>`;
+  ORDER.forEach(k=>{const ch=CH.find(c=>c.id===k);const d=isDone(k+'S');s+=`<path d="${curve(P[k],[MX,MY])}" fill="none" stroke="${d?ch.c:'#3b3552'}" stroke-width="${d?3:2}" ${ch.side?'stroke-dasharray="4 7"':''} opacity="${d?.9:.35}"/>`});
+  E.forEach(([a,b])=>{const ch=CH.find(c=>c.id===a);const d=isDone(a+'S');s+=`<path d="${curve(P[a],P[b])}" fill="none" stroke="${d?ch.c:'#57507a'}" stroke-width="3" opacity="${d?1:.8}"/>`});
+  CH.forEach(ch=>{const [x,y]=P[ch.id];const [d,n]=chProg(chIds(ch));const f=d/n;const R=44,C=2*Math.PI*R;const st=isDone(ch.id+'S');
+    s+=`<a href="#${ch.id}" aria-label="${ch.n}, ${ch.l}, ${d} of ${n} done"><circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#2a2540" stroke-width="6"/>
+    <circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="${ch.c}" stroke-width="6" stroke-dasharray="${(C*f).toFixed(1)} ${C}" transform="rotate(-90 ${x} ${y})"/>
+    <polygon class="hex" points="${hex(x,y,34)}" fill="${st?ch.c:'#221e31'}" stroke="${ch.c}" stroke-width="3"/>
+    <text class="tglyph" x="${x}" y="${y+7}" text-anchor="middle" fill="${st?'#13111b':ch.c}">${ch.g}</text>
+    <text class="tlab" x="${x}" y="${y+66}" text-anchor="middle">${ch.sl?ch.sl:ch.l.split(' ')[0]==='Ladder'?'PLC':ch.l.replace(' on Arduino','').replace(' on ESP32','').replace(' + Simulink','').replace('AVR ','')}${ch.side?' (side)':''}</text></a>`;});
+  const md=isDone('mS');const sp=(r1,r2,n,cx,cy)=>Array.from({length:n*2},(_,k)=>{const a=Math.PI*k/n-Math.PI/2;const r=k%2?r2:r1;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
+  s+=`<a href="#mega" aria-label="Mega Star: your capstone machine"><circle class="spin" cx="${MX}" cy="${MY}" r="66" fill="none" stroke="#ff9ecb" stroke-width="2" stroke-dasharray="3 9" opacity=".7"/>
+  <polygon points="${sp(58,24,8,MX,MY)}" fill="url(#mg)" opacity="${md?1:.85}"/><polygon points="${sp(30,13,4,MX,MY)}" fill="#fff" opacity=".85"/>
+  <text class="tlab" x="${MX}" y="${MY+94}" text-anchor="middle">Capstone</text></a>
+  <path d="M${MX+60},${MY} C1040,${MY} 1040,200 1100,200" fill="none" stroke="${md?'#ff9ecb':'#57507a'}" stroke-width="3"/>
+  <a href="#ultimate" aria-label="Ultimate Star: the Pro Build"><polygon points="${sp(54,20,6,1100,200)}" fill="url(#ug)" opacity="${isDone('uS')?1:.8}"/><polygon points="${sp(24,10,6,1100,200)}" fill="#fff" opacity=".85" transform="rotate(30 1100 200)"/>
+  <text class="tlab" x="1100" y="282" text-anchor="middle">Pro Build</text></a></svg>`;
+  $('tree').innerHTML=s;
+}
+
+function blocks(){
+  const B=[['Sense','sensors, cameras',['C','FPGA'],'#ff8a4c'],['Perceive','AI, vision, fusion',['Python','PyTorch','Edge AI'],'#6c8cff'],['Decide','modes, planning',['PLC','C++','ROS 2'],'#a98bff'],['Control','PID, kinematics',['C++','Simulink'],'#ffc845'],['Act','motors, valves',['C','G-code','ASM'],'#a6e05a']];
+  $('blocks').innerHTML=B.map((b,i)=>{const x=30+i*195;return `<rect x="${x}" y="100" width="160" height="162" rx="10" fill="#221e31" stroke="${b[3]}" stroke-width="3"/><rect x="${x}" y="100" width="160" height="38" rx="10" fill="${b[3]}"/><rect x="${x}" y="126" width="160" height="12" fill="${b[3]}"/><text x="${x+80}" y="126" text-anchor="middle" style="font:700 19px var(--px);fill:#13111b">${b[0]}</text><text x="${x+80}" y="164" text-anchor="middle" class="fl2">${b[1]}</text>${b[2].map((l,j)=>`<rect x="${x+20}" y="${180+j*26}" width="120" height="20" rx="4" fill="#13111b"/><text x="${x+80}" y="${195+j*26}" text-anchor="middle" class="fl2" style="fill:${b[3]}">${l}</text>`).join('')}${i<4?`<path d="M${x+162} 181 H${x+190}" stroke="#b9b0cc" stroke-width="2.5" marker-end="url(#ar)"/>`:''}`}).join('');
+}
+function quest(id){
+  const q=Q[id];const d=isDone(id);const lk=locked(id);const ch=q.ch;
+  const missing=q.req.filter(r=>!isDone(r));
+  const needs=q.req.length?`<span>Needs</span>${q.req.map(r=>chip(r,isDone(r))).join('')}`:'<span>No requirements</span>';
+  const body=q.star?`<span class="badge">Chapter star</span><h4>${q.title}</h4><p style="color:var(--ink)">${ch.s?ch.s[1]:''}</p>${ch.s?`<ul>${ch.s[2].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`
+    :`<h4><span class="n">${ch.id==='m'||ch.id==='tc'?'Stage '+(q.i+1):'Quest '+(q.i+1)}</span><span class="t">${q.title}</span></h4><p>${q.d}</p>${q.ai?`<p class="ex"><b>AI role:</b> ${q.ai}</p>`:''}${ch.id==='m'?`<p class="ex"><b>${CAPS[S.cap].n}:</b> ${CAPS[S.cap].ex[q.i]}</p>`:''}`;
+  return `<div class="q${q.star?' star':''}${d?' done':''}${lk?' lock':''}" style="--m:${ch.c}">
+    <input type="checkbox" class="cb" id="cb-${id}" data-q="${id}" ${d?'checked':''} ${lk?'disabled':''} aria-label="${q.title} done">
+    <div>${body}<div class="meta">${needs}<span>→ Gives</span>${chip(id,true)}${q.cost?`<span>· about ${q.cost}</span>`:''}</div>
+    ${lk?`<div class="lk">Locked: finish ${missing.map(r=>Q[r].title).join(', ')} first.</div>`:''}</div></div>`;
+}
+
+const MEGASIDE=`<div class="box" style="--m:#ff9ecb"><h3>Free resources</h3><div class="res"><div><a href="https://docs.ros.org/" target="_blank" rel="noopener">ROS 2 documentation</a><small>The standard robot software framework, for any machine.</small></div><div><a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" target="_blank" rel="noopener">OpenCV-Python tutorials</a><small>Vision basics for the perception stage.</small></div><div><a href="https://ctms.engin.umich.edu/CTMS/" target="_blank" rel="noopener">Control Tutorials</a><small>When a controller won't settle.</small></div></div></div><div class="box" style="--m:#ff9ecb"><h3>Side chapters</h3><p class="mut" style="font-size:15px">Julia and LabVIEW stars aren't required. If you have them, use Julia to simulate your machine or LabVIEW to build its test bench.</p></div>`;
+function side(ch){
+  return `<div class="box"><h3>Hardware</h3><div class="hw">${ch.hw.map(h=>`<div><span>${h[0]}</span><span>${h[1]}</span></div>`).join('')}</div></div>
+  <div class="box"><h3>Free resources</h3><div class="res">${ch.res.map(r=>`<div><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a><small>${r[2]}</small></div>`).join('')}</div></div>`;
+}
+function prog(ids,color){const [d,n]=chProg(ids);return `<div style="--m:${color}"><b>${d} / ${n}</b><div class="track"><div class="fill" style="width:${d/n*100}%"></div></div><small>${d===n?'Star earned':'quests done'}</small></div>`}
+
+function chapters(){
+  $('chapters').innerHTML=ORDER.map(k=>{const ch=CH.find(c=>c.id===k);return `<section class="band ch" id="${ch.id}" style="--m:${ch.c}"><div class="wrap">
+  <div class="chead"><div class="glyph">${ch.g}</div><div><div class="kick"><b>Tier ${ch.t}${ch.side?' · side chapter':''}</b> · ${ch.l} · ${ch.time}</div><h2>${ch.n}</h2><p class="why">${ch.why}</p></div>
+  <div class="prog" id="prog-${ch.id}"></div></div>
+  <div class="cbody"><div class="quests" id="qs-${ch.id}"></div><aside>${side(ch)}</aside></div></div></section>`}).join('');
+
+}
+
+function render(){
+  const f=document.activeElement&&document.activeElement.id;
+  ORDER.forEach(k=>{const ch=CH.find(c=>c.id===k);$('qs-'+k).innerHTML=chIds(ch).map(quest).join('');$('prog-'+k).innerHTML=prog(chIds(ch),ch.c);});
+  const cp=CAPS[S.cap];megaCh.s=['Mega Star',`Your ${cp.n.toLowerCase()}, working as one system.`,['All ten stages running together in one machine',cp.demo,'A safe stop from any state, tested on purpose','An architecture diagram that shows which language runs which layer']];
+  $('caps').innerHTML=Object.entries(CAPS).map(([k,c])=>`<button class="cap${c.mine?' feat':''}" data-cap="${k}" aria-pressed="${k===S.cap}"><svg viewBox="0 0 48 48" aria-hidden="true">${CAPICON[k]}</svg>${c.mine?'<em class="mine">Your design</em>':''}<b>${c.n}</b><span>${c.b}</span></button>`).join('');
+  $('capnote').innerHTML=`<b>Safety for this build:</b> ${cp.safe}`;
+  $('tcpanel').hidden=S.cap!=='tc';$('tcq').innerHTML=tcIds.map(quest).join('');
+  $('megaside').innerHTML=`<div class="box" style="--m:#ff9ecb"><h3>Extra hardware: ${cp.n.toLowerCase()}</h3><div class="hw">${cp.hw.map(h=>`<div><span>${h[0]}</span><span>${h[1]}</span></div>`).join('')}<div><span>Boards, sensors and camera from earlier chapters</span><span>owned</span></div></div></div>`+MEGASIDE;
+  $('megaq').innerHTML=megaIds.map(quest).join('');$('megaprog').innerHTML=prog(megaIds,'#ff9ecb');
+  $('ultq').innerHTML=ultIds.map(quest).join('');$('ultprog').innerHTML=prog(ultIds,'#c4b5ff');
+  tree();
+  const qd=ALL.filter(k=>!Q[k].star&&isDone(k)).length,qn=ALL.filter(k=>!Q[k].star).length,sd=STARS.filter(isDone).length;
+  $('stats').innerHTML=`<div class="stat"><b>${qd}<span style="font-size:18px">/${qn}</span></b><span>quests done</span></div><div class="stat st"><b>${sd}<span style="font-size:18px">/${STARS.length}</span></b><span>stars earned</span></div><div class="stat"><b>${ALL.filter(isDone).length}</b><span>items crafted</span></div>`;
+  $('inv').innerHTML=[...ORDER.flatMap(k=>chIds(CH.find(c=>c.id===k))),...megaIds,...ultIds].map(id=>chip(id,isDone(id))).join('');
+  $('nav').innerHTML=ORDER.map(k=>{const ch=CH.find(c=>c.id===k);const [d,n]=chProg(chIds(ch));return `<a href="#${k}" style="--m:${ch.c}" class="${d===n?'full':''}"><i>${ch.g}</i>${ch.n} <em>${d}/${n}</em></a>`}).join('')+(()=>{const [d,n]=chProg(megaIds);return `<a href="#mega" style="--m:#ff9ecb"><i>★</i>Capstone <em>${d}/${n}</em></a><a href="#ultimate" style="--m:#c4b5ff"><i>✦</i>Ultimate Star <em>${chProg(ultIds).join('/')}</em></a><a href="#shop" style="--m:#b9b0cc"><i>$</i>Hardware costs</a>`})();
+  const nx=[...ORDER.flatMap(k=>chIds(CH.find(c=>c.id===k))),...megaIds,...ultIds].find(id=>!isDone(id)&&!locked(id)&&!(Q[id].ch.side&&!S.sb&&false));
+  $('next').style.setProperty('--m',nx?Q[nx].ch.c:'#ff9ecb');
+  $('next').innerHTML=nx?`<small>Next up · ${Q[nx].ch.n||''}</small><br><a href="#${({m:'mega',u:'ultimate'})[Q[nx].ch.id]||Q[nx].ch.id}">${Q[nx].title}</a><span class="mut"> → crafts ${Q[nx].item}</span>`:`<small>Next up</small><br><b>Everything is done. You're a full-stack mechatronics and AI engineer.</b>`;
+  $('sandbox').setAttribute('aria-pressed',S.sb?'true':'false');
+  if(f){const el=$(f);if(el)el.focus({preventScroll:true});}
+}
+
+function cost(){
+  const rows=[['CAD + CSWA exam','Fusion 360 is free for personal use; the exam is often free through schools',99,99],
+  ['3D printer + filament','Budget printer, or a fast enclosed-class printer',220,460],
+  ['Machining','Makerspace membership; full includes more shop time and tooling',60,150],
+  ['PCB, soldering, test gear','Boards from a fab, soldering iron, multimeter, then a handheld or 4-channel bench scope',155,530],
+  ['Pneumatics','Small compressor, solenoid valve, cylinder, fittings',120,200],
+  ['VFD + 3-phase motor','Small 0.2 to 0.4 kW drive and motor',150,250],
+  ['Sensors','Load cell + HX711, limit switches, inductive sensors',40,80],
+  ['CAN + Modbus modules','Transceivers, RS-485 adapters, cheap logic analyzer',20,30],
+  ['PLC + HMI','OpenPLC on an ESP32 + 7 inch Pi touchscreen, or an entry industrial PLC + HMI',60,450],
+  ['Robot upgrade','Reuse your capstone hardware, or add a 6-axis desktop arm',0,500],
+  ['Second Pi 5 (8 GB) + SSD','Budget reuses the Edge Mind Pi',0,130],
+  ['Cloud for a year','AWS free tier, or a small paid plan',0,60],
+  ['Frame + electrical panel','Aluminium extrusion, DIN rail, 24 V supply, enclosure',120,250],
+  ['Safety hardware','E-stop, safety relay, polycarbonate guards, lockout kit',80,250],
+  ['PLC certification','Free online certificates, or a paid vendor course',0,300]];
+  const mx=Math.max(...rows.map(r=>r[3]));const b=rows.reduce((a,r)=>a+r[2],0),fu=rows.reduce((a,r)=>a+r[3],0);
+  const $$=n=>n?'$'+n.toLocaleString('en-US'):'$0';
+  $('cost').innerHTML=`<div class="crow h"><span>Area</span><span class="sub"><span style="color:#7fe0ff">Budget</span> vs <span style="color:#c4b5ff">full</span></span><b style="color:#7fe0ff">Budget</b><b style="color:#c4b5ff">Full</b></div>`+rows.map(r=>`<div class="crow"><span>${r[0]}<small>${r[1]}</small></span><div class="bars"><div class="b1" style="width:${r[2]/mx*100}%"></div><div class="b2" style="width:${r[3]/mx*100}%"></div></div><b>${$$(r[2])}</b><b>${$$(r[3])}</b></div>`).join('')+
+  `<div class="crow tot"><span>Ultimate Star total</span><span class="mut sub" style="font-size:14px">on top of the quest book</span><b>${$$(Math.round(b/50)*50)}</b><b>${$$(Math.round(fu/50)*50)}</b></div>`+
+  `<div class="crow tot" style="border-top:0;padding-top:0"><span>Whole journey</span><span class="mut sub" style="font-size:14px">quest book (about $600 or $800) + Ultimate Star</span><b>${$$(Math.round((b+600)/50)*50)}</b><b>${$$(Math.round((fu+800)/50)*50)}</b></div>`;
+  $('ultside').innerHTML=`<div class="box" style="--m:#c4b5ff"><h3>Ways to spend less</h3><div class="res" style="font-size:15px"><div>Use a school lab, a makerspace or a library for the printer, the mill, the scope and soldering.<small>That alone can cut $500 to $900 from the full build.</small></div><div>Ask for student pricing.<small>CSWA vouchers, AWS credits and PLC software are often free for students.</small></div><div>Buy used.<small>Old PLCs, HMIs, VFDs and pneumatic parts are cheap on eBay from factory clear-outs.</small></div><div>Spread it out.<small>At one sprint a month, the spending comes to roughly $100 to $300 a month.</small></div></div></div>
+  <div class="box" style="--m:#c4b5ff"><h3>Free resources</h3><div class="res"><div><a href="https://www.autodesk.com/products/fusion-360/personal" target="_blank" rel="noopener">Fusion for personal use</a><small>Free CAD, CAM and drawings.</small></div><div><a href="https://www.kicad.org/" target="_blank" rel="noopener">KiCad</a><small>Free professional PCB design.</small></div><div><a href="https://docs.ros.org/" target="_blank" rel="noopener">ROS 2 documentation</a><small>Tutorials from first node to MoveIt.</small></div><div><a href="https://moveit.picknik.ai/" target="_blank" rel="noopener">MoveIt 2 tutorials</a><small>Motion planning for your arm.</small></div><div><a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Docker get started</a><small>Containers on the Pi.</small></div><div><a href="https://mqtt.org/getting-started/" target="_blank" rel="noopener">MQTT getting started</a><small>The messaging protocol of IoT.</small></div><div><a href="https://docs.github.com/en/actions" target="_blank" rel="noopener">GitHub Actions docs</a><small>CI on every push.</small></div><div><a href="https://www.solidworks.com/certifications/mechanical-design-cswa-mechanical-design" target="_blank" rel="noopener">CSWA certification</a><small>Exam details and free practice exams.</small></div></div></div>`;
+}
+function shop(){
+  const rows=[['Python, Bash + Git, Julia, LabVIEW',0,'#4aa8ff'],['Copper Core: Arduino kit + robot car',125,'#ff8a4c'],['Gearwright: ESP32, motors, sensors',85,'#ffc845'],['Model Lab: MATLAB license',150,'#ff6fa8'],['Relay Works: relays, buttons, conveyor',50,'#a98bff'],['Toolpath Guild: plotter parts',65,'#a6e05a'],['Bare Metal: display',3,'#c9cbe0'],['Gate Foundry: optional FPGA',25,'#f2a7ff'],['Oxide Works: Pico + IMU',11,'#ef5f45'],['Neural Forge: webcam + parts',35,'#6c8cff'],['Edge Mind: Pi 5, camera, ESP32-CAM',130,'#3ce0a0'],['Capstone extras: $105 (factory) to $340 (drone); Centaur priced separately',340,'#ff9ecb']];
+  const mx=Math.max(...rows.map(r=>r[1]));
+  $('shoplist').innerHTML=rows.map(r=>`<div class="srow" style="--m:${r[2]}"><span>${r[0]}</span><div class="tr"><div style="width:${r[1]/mx*100}%"></div></div><b>${r[1]?'up to $'+r[1]:'Free'}</b></div>`).join('')+
+  `<div class="srow" style="--m:#ff6b5b;margin-top:8px;font-weight:600"><span>Whole quest book</span><div></div><b>about $800 to $1,050</b></div><p class="mut" style="font-size:14px">Skip the MATLAB license with Octave, reuse one Arduino for several chapters, skip the FPGA board, and skip the optional Jetson, and the total drops to around $600. AI training runs on free cloud GPUs, so you don't need a gaming PC. You can do the first two chapters with no hardware at all.</p>`;
+}
+
+let tm,db=null,ref=null;
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  clearTimeout(tm);tm=setTimeout(()=>{if(ref)ref.set({done:Object.keys(S.done),sb:S.sb,t:S.t,cap:S.cap||'tc',capv:1}).catch(()=>{});},800);}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200);}
+
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.q;if(!id)return;
+  if(e.target.checked){S.done[id]=1;if(Q[id].star)toast((id==='mS'?'Mega Star crafted: ':'Star earned: ')+Q[id].item);}else delete S.done[id];
+  save();render();});
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-cap]');if(!c)return;S.cap=c.dataset.cap;save();render();toast('Capstone: '+CAPS[S.cap].n);});
+$('sandbox').addEventListener('click',()=>{S.sb=!S.sb;save();render();toast(S.sb?'Free build on: every quest unlocked':'Free build off: quest order restored');});
+let armed=false;
+$('reset').addEventListener('click',()=>{const b=$('reset');if(!armed){armed=true;b.textContent='Click again to erase all progress';b.classList.add('warn');setTimeout(()=>{armed=false;b.textContent='Reset progress';b.classList.remove('warn');},4000);return;}
+  armed=false;b.textContent='Reset progress';b.classList.remove('warn');S={done:{},sb:false,t:0,cap:S.cap||'tc',capv:1};save();render();toast('Progress reset');});
+
+chapters();shop();cost();blocks();render();
+
+(async()=>{try{
+  if(!window.claude||!window.claude.use)return;
+  const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!d||!u)return;const uid=await u.id();if(!uid)return;
+  db=d;const r=db.doc('data/users/'+uid+'/progress');
+  const snap=await r.get();
+  if(snap.exists&&!(snap.metadata&&snap.metadata.fromCache)){const v=snap.data();if(v&&(v.t||0)>(S.t||0)){S={done:Object.fromEntries((v.done||[]).map(k=>[k,1])),sb:!!v.sb,t:v.t,cap:v.capv&&CAPS[v.cap]?v.cap:'tc',capv:1};try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}render();}}
+  ref=r;$('sync').textContent='Progress saves to your account and syncs across devices.';
+  if(!snap.exists&&!(snap.metadata&&snap.metadata.fromCache)&&S.t)save();
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
