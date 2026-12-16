@@ -171,6 +171,33 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:2px
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.cbody{grid-template-columns:minmax(0,1fr)}.chead{grid-template-columns:auto minmax(0,1fr)}.chead .prog{grid-column:1/-1}.how{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.step:nth-child(2)::after{display:none}}
 @media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}.step{margin-right:0}.step::after{display:none}.glyph{width:64px;height:64px;font-size:22px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:26px}.srow{grid-template-columns:minmax(0,1fr) 80px}.srow .tr{grid-column:1/-1;grid-row:2}}
 
+
+/* ===== inventory ===== */
+.invhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:34px}
+.invcount{color:var(--mut);font-size:15px}
+.invfilter{margin-left:auto;display:flex;gap:4px;background:var(--p1);border:2px solid var(--line);border-radius:10px;padding:3px}
+.invfilter button{min-height:38px;padding:4px 14px;border:0;border-radius:7px;background:none;color:var(--mut);font-weight:500;transition:background .25s,color .25s}
+.invfilter button:hover{color:var(--ink)}
+.invfilter button[aria-pressed=true]{background:var(--p3);color:var(--ink)}
+.invgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:16px;align-items:start}
+.invcard{background:linear-gradient(160deg,color-mix(in srgb,var(--m) 10%,var(--p1)),var(--p1) 55%);border:2px solid var(--line);border-radius:10px;padding:12px 14px 14px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.invcard:hover{border-color:color-mix(in srgb,var(--m) 60%,var(--line));box-shadow:0 10px 30px -16px var(--m);transform:translateY(-2px)}
+.invcard.full{border-color:var(--m)}
+.invtop{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;text-decoration:none}
+.invtop i{width:36px;height:32px;display:grid;place-items:center;font:700 12px var(--px);font-style:normal;color:var(--bg);background:var(--m);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.invtop b{display:block;font:700 17px/1.1 var(--px)}
+.invtop small{display:block;color:var(--mut);font-size:13px}
+.invtop em{font-style:normal;font:700 15px var(--px);color:var(--m)}
+.invcard .track{height:5px;background:var(--p3);border-radius:3px;overflow:hidden;margin:10px 0 11px}
+.invcard .track div{height:100%;background:var(--m);border-radius:3px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.invitems{display:flex;flex-wrap:wrap;gap:6px}
+.item{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 9px 3px 6px;border-radius:5px;border:1px dashed var(--line);color:var(--mut);white-space:nowrap}
+.item::before{content:"";width:10px;height:10px;flex:none;background:var(--p3);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.item.got{border:1px solid color-mix(in srgb,var(--m) 55%,transparent);background:color-mix(in srgb,var(--m) 14%,var(--p2));color:var(--ink)}
+.item.got::before{background:var(--m);box-shadow:0 0 8px var(--m)}
+.item.st::before{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);width:13px;height:13px}
+.item.st{font-weight:600}
+@media(max-width:560px){.invfilter{margin-left:0;width:100%}.invfilter button{flex:1;padding:4px 6px;font-size:14px;white-space:nowrap}}
 /* ===== sidebar ===== */
 :root{--sbw:272px}
 body{padding-left:var(--sbw)}
@@ -290,8 +317,9 @@ body{animation:pagein .7s ease-out both}
       <div class="step"><svg viewBox="0 0 40 40"><path d="M20 1l4 11 11-4-4 11 11 4-11 4 4 11-11-4-4 11-4-11-11 4 4-11L-2 23l11-4L5 8l11 4z" fill="#ff9ecb"/></svg><b>Build your capstone</b><p>The stars are ingredients for one final machine. Each stage of it needs the star from a different chapter.</p></div>
     </div>
     <p class="mut" style="margin-top:18px;max-width:75ch">Recommended route: Python first, then a week of Bash and Git, then C and C++ on an Arduino and an ESP32. Start Neural Forge next, since AI is half your goal and it feeds Edge Mind and your capstone. After that, the rest of Tier 3 and Tier 4 can be done in any order. Julia and LabVIEW are optional side chapters. Time estimates assume about 5 to 8 hours a week.</p>
-    <h3 style="margin-top:30px">Your inventory</h3>
-    <div class="inv" id="inv"></div>
+    <div class="invhead"><h3>Your inventory</h3><span class="invcount" id="invcount"></span>
+      <div class="invfilter" role="group" aria-label="Show items"><button type="button" data-inv="all" aria-pressed="true">All</button><button type="button" data-inv="have" aria-pressed="false">Crafted</button><button type="button" data-inv="need" aria-pressed="false">Still to craft</button></div></div>
+    <div class="invgrid" id="inv"></div>
   </div>
 </section>
 
@@ -669,6 +697,19 @@ const locked=id=>!S.sb&&!isDone(id)&&Q[id].req.some(r=>!isDone(r));
 const chip=(id,own)=>{const q=Q[id];return `<span class="chip${q.star?' s':''}${own===false?' no':''}" style="--m:${q.ch.c}">${q.item}</span>`};
 const chProg=ids=>{const d=ids.filter(isDone).length;return [d,ids.length]};
 const chIds=ch=>[...ch.q.map((_,i)=>ch.id+(i+1)),ch.id+'S'];
+// inventory: one card per chapter, items in quest order, star item last
+let invFilter='all';
+function inventory(){
+  const groups=[...ORDER.map(k=>{const ch=CH.find(c=>c.id===k);return [ch.id,ch.n,ch.l,ch.c,ch.g,chIds(ch)]}),['mega','Capstone machine','Mega Star','#ff9ecb','★',megaIds],['ultimate','The Pro Build','Ultimate Star','#c4b5ff','✦',ultIds]];
+  const html=groups.map(([href,name,sub,c,g,ids])=>{
+    const have=ids.filter(isDone).length;
+    const shown=ids.filter(id=>invFilter==='all'||(invFilter==='have')===isDone(id));
+    if(!shown.length)return '';
+    return `<div class="invcard${have===ids.length?' full':''}" style="--m:${c}"><a class="invtop" href="#${href}"><i>${g}</i><span><b>${name}</b><small>${sub}</small></span><em>${have}/${ids.length}</em></a><div class="track"><div style="width:${have/ids.length*100}%"></div></div>
+      <div class="invitems">${shown.map(id=>`<span class="item${isDone(id)?' got':''}${Q[id].star?' st':''}" title="${Q[id].star?'Chapter star':'From quest: '+Q[id].title}">${Q[id].item}</span>`).join('')}</div></div>`}).join('');
+  return html||`<p class="mut">${invFilter==='have'?'Nothing crafted yet. Tick your first quest to craft an item.':'Everything is crafted!'}</p>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-inv]');if(!b)return;invFilter=b.dataset.inv;document.querySelectorAll('[data-inv]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('inv').innerHTML=inventory();});
 const megaIds=[...MEGA.map((_,i)=>'m'+(i+1)),'mS'];
 const ultIds=[...ULT.map((_,i)=>'u'+(i+1)),'uS'];
 
@@ -743,7 +784,8 @@ function render(){
   tree();
   const qd=ALL.filter(k=>!Q[k].star&&isDone(k)).length,qn=ALL.filter(k=>!Q[k].star).length,sd=STARS.filter(isDone).length;
   $('stats').innerHTML=`<div class="stat"><b>${qd}<span style="font-size:18px">/${qn}</span></b><span>quests done</span></div><div class="stat st"><b>${sd}<span style="font-size:18px">/${STARS.length}</span></b><span>stars earned</span></div><div class="stat"><b>${ALL.filter(isDone).length}</b><span>items crafted</span></div>`;
-  $('inv').innerHTML=[...ORDER.flatMap(k=>chIds(CH.find(c=>c.id===k))),...megaIds,...ultIds].map(id=>chip(id,isDone(id))).join('');
+  $('inv').innerHTML=inventory();
+  {const all=[...ORDER.flatMap(k=>chIds(CH.find(c=>c.id===k))),...megaIds,...ultIds];$('invcount').textContent=`${all.filter(isDone).length} of ${all.length} items crafted`;}
   const navA=(href,col,g,name,d,n)=>`<a href="#${href}" data-sec="${href}" style="--m:${col}" class="${n&&d===n?'full':''}${activeSec===href?' on':''}"><i>${g}</i><span>${name}${n?`<small><u style="--p:${d/n*100}%"></u></small>`:''}</span>${n?`<em>${d}/${n}</em>`:'<em></em>'}</a>`;
   let navH=navA('top','#ff6b5b','◆','Start here',0,0),lastT=0;
   ORDER.forEach(k=>{const ch=CH.find(c=>c.id===k);if(ch.t!==lastT){lastT=ch.t;navH+=`<div class="tierh">Tier ${ch.t}</div>`;}const [d,n]=chProg(chIds(ch));navH+=navA(k,ch.c,ch.g,ch.n,d,n);});
@@ -809,7 +851,7 @@ chapters();shop();cost();blocks();render();
 
 // smooth reveal: mark pieces of each section, then fade them in when the section scrolls into view
 document.querySelectorAll('.band').forEach(sec=>{
-  sec.querySelectorAll(':scope>.wrap>.chead, :scope>.wrap>.cbody, :scope>.wrap>h2, :scope>.wrap>h3, :scope>.wrap>p, .how .step, .fac, .caps, .cost, .shop, .top>div, .tree, .bar-row, .inv').forEach((el,i)=>{el.classList.add('rv-item');el.style.setProperty('--d',Math.min(i,6));});
+  sec.querySelectorAll(':scope>.wrap>.chead, :scope>.wrap>.cbody, :scope>.wrap>h2, :scope>.wrap>h3, :scope>.wrap>p, .how .step, .fac, .caps, .cost, .shop, .top>div, .tree, .bar-row, .invhead, .invgrid').forEach((el,i)=>{el.classList.add('rv-item');el.style.setProperty('--d',Math.min(i,6));});
 });
 const revealIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target);setTimeout(()=>en.target.querySelectorAll('.q').forEach(q=>q.classList.add('seen')),1400);}}),{threshold:.08,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.band').forEach(s=>revealIO.observe(s));
