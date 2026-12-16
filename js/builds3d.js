@@ -632,6 +632,8 @@ const io = new IntersectionObserver(entries => entries.forEach(en => {
 
 document.querySelectorAll('.stage[data-model]').forEach(el => { const v = makeView(el); if (v) io.observe(el); });
 document.documentElement.classList.add('gl-ready');
+// replay the build every time you open a chapter page
+window.addEventListener('pagechange', () => views.forEach(v => { if (v.el.offsetParent) startBuild(v); else v.t0 = null; }));
 requestAnimationFrame(frame);
 
 // handy for testing in the console: window.questBuilds.views
