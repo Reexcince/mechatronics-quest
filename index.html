@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#13111b;--p1:#1c1928;--p2:#262236;--p3:#312c45;--ink:#f4effb;--mut:#b9b0cc;--line:#3b3552;--acc:#ff6b5b;--acc2:#ff9ecb;--px:"Pixelify Sans","Courier New",monospace}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;
 background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:32px 32px}
 a{color:inherit}
@@ -55,14 +56,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn[aria-pressed=true]{border-color:var(--acc2);color:var(--acc2)}
 .btn.warn{border-color:var(--acc);color:var(--acc)}
 .sync{font-size:14px;color:var(--mut);width:100%}
-
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:rgba(19,17,27,.94);border-block:2px solid var(--line);padding:8px max(5vw,16px)}
-nav .scroll{display:flex;gap:8px;max-width:1240px;margin-inline:auto;padding-bottom:2px}
-nav a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;padding:8px 12px;border-radius:6px;background:var(--p1);border:2px solid var(--line);font-size:14px;min-height:40px}
-nav a i{font:700 13px var(--px);font-style:normal;color:var(--m)}
-nav a em{font-style:normal;color:var(--mut)}
-nav a.full{border-color:var(--m)}
 
 /* how */
 .how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px}
@@ -177,11 +170,95 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:2px
 @media (prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}.toast,.prog .fill{transition:none}}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.cbody{grid-template-columns:minmax(0,1fr)}.chead{grid-template-columns:auto minmax(0,1fr)}.chead .prog{grid-column:1/-1}.how{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.step:nth-child(2)::after{display:none}}
 @media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}.step{margin-right:0}.step::after{display:none}.glyph{width:64px;height:64px;font-size:22px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:26px}.srow{grid-template-columns:minmax(0,1fr) 80px}.srow .tr{grid-column:1/-1;grid-row:2}}
+
+/* ===== sidebar ===== */
+:root{--sbw:272px}
+body{padding-left:var(--sbw)}
+.sb{position:fixed;inset:0 auto 0 0;width:var(--sbw);z-index:30;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(28,25,40,.97),rgba(19,17,27,.98));border-right:2px solid var(--line);backdrop-filter:blur(10px)}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:18px 18px 10px;text-decoration:none;font:700 21px/1 var(--px)}
+.sb-logo{width:30px;height:30px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--bg);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);font-size:15px}
+.sb-total{margin:4px 18px 12px;padding:10px 12px;background:var(--p1);border:2px solid var(--line);border-radius:8px;font-size:13.5px;color:var(--mut)}
+.sb-total b{color:var(--ink);font:700 18px var(--px)}
+.sb-total .track{height:8px;background:var(--p2);border-radius:4px;margin-top:7px;overflow:hidden}
+.sb-total .track div{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:4px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+#nav{flex:1;overflow-y:auto;padding:0 10px 18px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#nav .tierh{font:500 12.5px var(--px);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 10px 6px;opacity:.8}
+#nav a{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;color:var(--mut);transition:background .25s,color .25s,transform .25s}
+#nav a:hover{background:var(--p2);color:var(--ink);transform:translateX(3px)}
+#nav a i{width:34px;height:30px;display:grid;place-items:center;font:700 12px var(--px);font-style:normal;color:var(--m);background:color-mix(in srgb,var(--m) 14%,transparent);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);transition:background .3s,color .3s}
+#nav a span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nav a small{display:block;height:3px;margin-top:4px;background:var(--p3);border-radius:2px;overflow:hidden}
+#nav a small u{display:block;height:100%;background:var(--m);width:var(--p);transition:width .5s}
+#nav a em{font-style:normal;font-size:12.5px;color:var(--mut)}
+#nav a.full i{background:var(--m);color:var(--bg)}
+#nav a.on{background:color-mix(in srgb,var(--m) 16%,var(--p1));color:var(--ink)}
+#nav a.on::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--m);box-shadow:0 0 12px var(--m)}
+.sb-top{display:none}
+.sb-scrim{display:none}
+@media(max-width:1000px){
+  body{padding-left:0;padding-top:58px}
+  html{scroll-padding-top:70px}
+  .sb{transform:translateX(-105%);transition:transform .38s cubic-bezier(.2,.7,.2,1);box-shadow:20px 0 40px rgba(0,0,0,.4)}
+  .sb.open{transform:none}
+  .sb-top{display:flex;position:fixed;inset:0 0 auto 0;height:58px;z-index:25;align-items:center;gap:12px;padding:0 14px;background:rgba(19,17,27,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+  .sb-top button{min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid var(--line);background:var(--p2);font:700 16px var(--px)}
+  .sb-top b{font:700 18px var(--px)}
+  .sb-scrim{display:block;position:fixed;inset:0;z-index:28;background:rgba(8,6,14,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+  .sb-scrim.on{opacity:1;pointer-events:auto}
+}
+
+/* ===== 3D stages ===== */
+#gl{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:4}
+.side3d{display:grid;gap:12px}
+.stage{position:relative;height:300px;border-radius:6px;border:2px solid color-mix(in srgb,var(--m) 45%,var(--line));background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--m) 22%,transparent),transparent 65%),linear-gradient(180deg,#1d1a2a,#141220);overflow:hidden;cursor:grab;touch-action:pan-y;box-shadow:0 0 0 0 transparent;transition:box-shadow .4s,border-color .4s}
+.stage:hover{box-shadow:0 0 34px -8px var(--m);border-color:var(--m)}
+.stage:active{cursor:grabbing}
+.stage::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+.stage-hud{position:absolute;left:12px;top:10px;right:12px;z-index:5;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.stage-hud span{font:700 11.5px var(--px);letter-spacing:.06em;text-transform:uppercase;background:var(--m);color:var(--bg);padding:3px 8px;border-radius:4px;align-self:start}
+.stage-hud b{font:600 13.5px Rubik,sans-serif;text-align:right;color:var(--ink);text-shadow:0 1px 6px #000}
+.stage-step{position:absolute;left:12px;top:40px;z-index:5;font-size:13px;color:var(--ink);background:rgba(19,17,27,.75);border:1px solid var(--line);padding:4px 10px;border-radius:20px;pointer-events:none;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-btns{position:absolute;right:10px;bottom:8px;z-index:5;display:flex;gap:6px}
+.stage-btns button{min-width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:rgba(38,34,54,.88);font:700 15px var(--px);padding:0 9px;transition:background .2s,transform .2s}
+.stage-btns button:hover{background:var(--p3);transform:translateY(-2px)}
+.chead{grid-template-columns:auto minmax(0,1fr) minmax(0,380px)!important;align-items:start!important}
+.chead .glyph{transition:transform .8s cubic-bezier(.2,.9,.3,1.3)}
+@media(max-width:1180px){.chead{grid-template-columns:auto minmax(0,1fr)!important}.chead .side3d{grid-column:1/-1}.stage{height:320px}}
+@media(max-width:560px){.stage{height:280px}}
+
+/* ===== smooth transitions ===== */
+.js .rv-item{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
+.js .in .rv-item,.js .rv-item.in{opacity:1;transform:none}
+.js .in .chead .glyph{animation:glyphIn .9s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes glyphIn{from{transform:rotate(-120deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+.js .band .q{opacity:0;transform:translateX(-22px)}
+.js .band.in .q{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 55ms + 150ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 55ms + 150ms),border-color .3s,box-shadow .3s,background .3s}
+.band.in .q.seen{transition:opacity .6s,transform .3s,border-color .3s,box-shadow .3s,background .3s}
+.q:hover,.box:hover{box-shadow:0 8px 28px -14px var(--m,var(--acc))}
+.box{transition:box-shadow .3s,transform .3s}
+.q.pop{animation:qpop .7s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes qpop{0%{transform:scale(1)}35%{transform:scale(1.025);box-shadow:0 0 0 3px var(--m),0 0 40px -6px var(--m)}100%{transform:none}}
+.cb:checked::before{animation:tick .45s cubic-bezier(.2,.9,.3,1.6)}
+@keyframes tick{0%{transform:scale(.5) rotate(-20deg)}100%{transform:none}}
+.prog .fill{transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.hero h1{background:linear-gradient(90deg,#fff 0%,var(--acc2) 30%,#7fe0ff 50%,var(--acc2) 70%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+body{animation:pagein .7s ease-out both}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.js .rv-item,.js .band .q{opacity:1;transform:none;transition:none}.hero h1{animation:none}.js .in .chead .glyph,.q.pop,body,.cb:checked::before{animation:none}.sb{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="band hero">
+<div class="sb-top"><button id="sbOpen" aria-expanded="false" aria-controls="sb">☰ Chapters</button><b>Quest Book</b></div>
+<div class="sb-scrim" id="sbScrim"></div>
+<div class="sb" id="sb">
+  <a class="sb-brand" href="#top"><span class="sb-logo">◆</span>Quest Book</a>
+  <div class="sb-total" id="sbTotal"></div>
+  <nav id="nav" aria-label="Chapters"></nav>
+</div>
+
+<header class="band hero" id="top">
   <div class="wrap">
     <div class="top">
       <div>
@@ -202,7 +279,6 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:2px
   </div>
 </header>
 
-<nav aria-label="Chapters"><div class="scroll" id="nav"></div></nav>
 
 <section class="band">
   <div class="wrap">
@@ -230,7 +306,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:2px
         <h2>Your Capstone Machine</h2>
         <p class="why">Every intelligent machine, from a factory robot to a delivery robot, a drone or a medical exoskeleton, is built from the same layers. The ten stages below teach each layer as a general skill. Pick the machine that excites you, and each stage shows what it means for that machine. You can switch at any time, and your progress stays.</p>
       </div>
-      <div class="prog" id="megaprog"></div>
+      <div class="side3d"><div class="stage" data-model="mega" style="--m:#ff9ecb" role="img" aria-label="3D model of Telepresence Centaur. Drag to spin."><div class="stage-hud"><span>Star build</span><b>Telepresence Centaur</b></div><div class="stage-step">Scroll here to build</div><div class="stage-btns"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-rebuild aria-label="Build it again">↻ Rebuild</button></div></div><div class="prog" id="megaprog"></div></div>
     </div>
     <div class="fac scroll" aria-label="The layers of an intelligent machine">
       <svg viewBox="0 0 1000 410" role="img" aria-label="Loop of sense, perceive, decide, control and act, with an operations layer above and a safety layer below">
@@ -303,7 +379,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:2px
         <h2>The Pro Build</h2>
         <p class="why">The capstone proves you can program. The Pro Build proves you can engineer. Take your capstone, or a new machine, to professional standard. That means CAD with real drawings, your own PCB, industrial controls and fieldbuses, ROS 2, AI on real production data, cloud data and SQL, automated tests, and a safety review. These are the skills automation and robotics employers hire for, whatever the machine.</p>
       </div>
-      <div class="prog" id="ultprog"></div>
+      <div class="side3d"><div class="stage" data-model="ult" style="--m:#c4b5ff" role="img" aria-label="3D model of Pro robot cell. Drag to spin."><div class="stage-hud"><span>Star build</span><b>Pro robot cell</b></div><div class="stage-step">Scroll here to build</div><div class="stage-btns"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-rebuild aria-label="Build it again">↻ Rebuild</button></div></div><div class="prog" id="ultprog"></div></div>
     </div>
     <h3 style="margin-top:30px">What it costs</h3>
     <p class="mut" style="margin-top:8px;max-width:72ch">These are the costs on top of the quest book, as rough 2026 US prices, for an industrial-style build like a factory cell. A drone or exoskeleton skips the pneumatics and VFD but adds parts of its own, so use these numbers as a guide. The budget build reuses your earlier boards, uses a makerspace for machining, and swaps the industrial PLC and HMI for OpenPLC and a Pi touchscreen. The full build buys the real industrial versions.</p>
@@ -633,7 +709,7 @@ function quest(id){
   const needs=q.req.length?`<span>Needs</span>${q.req.map(r=>chip(r,isDone(r))).join('')}`:'<span>No requirements</span>';
   const body=q.star?`<span class="badge">Chapter star</span><h4>${q.title}</h4><p style="color:var(--ink)">${ch.s?ch.s[1]:''}</p>${ch.s?`<ul>${ch.s[2].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`
     :`<h4><span class="n">${ch.id==='m'||ch.id==='tc'?'Stage '+(q.i+1):'Quest '+(q.i+1)}</span><span class="t">${q.title}</span></h4><p>${q.d}</p>${q.ai?`<p class="ex"><b>AI role:</b> ${q.ai}</p>`:''}${ch.id==='m'?`<p class="ex"><b>${CAPS[S.cap].n}:</b> ${CAPS[S.cap].ex[q.i]}</p>`:''}`;
-  return `<div class="q${q.star?' star':''}${d?' done':''}${lk?' lock':''}" style="--m:${ch.c}">
+  return `<div class="q${q.star?' star':''}${d?' done':''}${lk?' lock':''}${id===justDone?' pop':''}" style="--m:${ch.c};--i:${q.star?8:q.i}">
     <input type="checkbox" class="cb" id="cb-${id}" data-q="${id}" ${d?'checked':''} ${lk?'disabled':''} aria-label="${q.title} done">
     <div>${body}<div class="meta">${needs}<span>→ Gives</span>${chip(id,true)}${q.cost?`<span>· about ${q.cost}</span>`:''}</div>
     ${lk?`<div class="lk">Locked: finish ${missing.map(r=>Q[r].title).join(', ')} first.</div>`:''}</div></div>`;
@@ -649,7 +725,7 @@ function prog(ids,color){const [d,n]=chProg(ids);return `<div style="--m:${color
 function chapters(){
   $('chapters').innerHTML=ORDER.map(k=>{const ch=CH.find(c=>c.id===k);return `<section class="band ch" id="${ch.id}" style="--m:${ch.c}"><div class="wrap">
   <div class="chead"><div class="glyph">${ch.g}</div><div><div class="kick"><b>Tier ${ch.t}${ch.side?' · side chapter':''}</b> · ${ch.l} · ${ch.time}</div><h2>${ch.n}</h2><p class="why">${ch.why}</p></div>
-  <div class="prog" id="prog-${ch.id}"></div></div>
+  <div class="side3d"><div class="stage" data-model="${ch.id}" style="--m:${ch.c}" role="img" aria-label="3D model of the ${ch.s[0]}, ${ch.s[1].replace(/"/g,'')}. Drag to spin."><div class="stage-hud"><span>Star build</span><b>${ch.s[0]}</b></div><div class="stage-step">Scroll here to build</div><div class="stage-btns"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-rebuild aria-label="Build it again">↻ Rebuild</button></div></div><div class="prog" id="prog-${ch.id}"></div></div></div>
   <div class="cbody"><div class="quests" id="qs-${ch.id}"></div><aside>${side(ch)}</aside></div></div></section>`}).join('');
 
 }
@@ -668,7 +744,14 @@ function render(){
   const qd=ALL.filter(k=>!Q[k].star&&isDone(k)).length,qn=ALL.filter(k=>!Q[k].star).length,sd=STARS.filter(isDone).length;
   $('stats').innerHTML=`<div class="stat"><b>${qd}<span style="font-size:18px">/${qn}</span></b><span>quests done</span></div><div class="stat st"><b>${sd}<span style="font-size:18px">/${STARS.length}</span></b><span>stars earned</span></div><div class="stat"><b>${ALL.filter(isDone).length}</b><span>items crafted</span></div>`;
   $('inv').innerHTML=[...ORDER.flatMap(k=>chIds(CH.find(c=>c.id===k))),...megaIds,...ultIds].map(id=>chip(id,isDone(id))).join('');
-  $('nav').innerHTML=ORDER.map(k=>{const ch=CH.find(c=>c.id===k);const [d,n]=chProg(chIds(ch));return `<a href="#${k}" style="--m:${ch.c}" class="${d===n?'full':''}"><i>${ch.g}</i>${ch.n} <em>${d}/${n}</em></a>`}).join('')+(()=>{const [d,n]=chProg(megaIds);return `<a href="#mega" style="--m:#ff9ecb"><i>★</i>Capstone <em>${d}/${n}</em></a><a href="#ultimate" style="--m:#c4b5ff"><i>✦</i>Ultimate Star <em>${chProg(ultIds).join('/')}</em></a><a href="#shop" style="--m:#b9b0cc"><i>$</i>Hardware costs</a>`})();
+  const navA=(href,col,g,name,d,n)=>`<a href="#${href}" data-sec="${href}" style="--m:${col}" class="${n&&d===n?'full':''}${activeSec===href?' on':''}"><i>${g}</i><span>${name}${n?`<small><u style="--p:${d/n*100}%"></u></small>`:''}</span>${n?`<em>${d}/${n}</em>`:'<em></em>'}</a>`;
+  let navH=navA('top','#ff6b5b','◆','Start here',0,0),lastT=0;
+  ORDER.forEach(k=>{const ch=CH.find(c=>c.id===k);if(ch.t!==lastT){lastT=ch.t;navH+=`<div class="tierh">Tier ${ch.t}</div>`;}const [d,n]=chProg(chIds(ch));navH+=navA(k,ch.c,ch.g,ch.n,d,n);});
+  navH+=`<div class="tierh">Endgame</div>`+navA('mega','#ff9ecb','★','Capstone',...chProg(megaIds))+navA('ultimate','#c4b5ff','✦','Pro Build',...chProg(ultIds))+navA('shop','#b9b0cc','$','Hardware costs',0,0);
+  $('nav').innerHTML=navH;
+  $('sbTotal').innerHTML=`<b>${qd}</b> / ${qn} quests · <b>${sd}</b> stars<div class="track"><div style="width:${qd/qn*100}%"></div></div>`;
+  document.querySelectorAll('.band.in .q').forEach(q=>q.classList.add('seen'));
+  justDone=null;
   const nx=[...ORDER.flatMap(k=>chIds(CH.find(c=>c.id===k))),...megaIds,...ultIds].find(id=>!isDone(id)&&!locked(id)&&!(Q[id].ch.side&&!S.sb&&false));
   $('next').style.setProperty('--m',nx?Q[nx].ch.c:'#ff9ecb');
   $('next').innerHTML=nx?`<small>Next up · ${Q[nx].ch.n||''}</small><br><a href="#${({m:'mega',u:'ultimate'})[Q[nx].ch.id]||Q[nx].ch.id}">${Q[nx].title}</a><span class="mut"> → crafts ${Q[nx].item}</span>`:`<small>Next up</small><br><b>Everything is done. You're a full-stack mechatronics and AI engineer.</b>`;
@@ -707,12 +790,12 @@ function shop(){
   `<div class="srow" style="--m:#ff6b5b;margin-top:8px;font-weight:600"><span>Whole quest book</span><div></div><b>about $800 to $1,050</b></div><p class="mut" style="font-size:14px">Skip the MATLAB license with Octave, reuse one Arduino for several chapters, skip the FPGA board, and skip the optional Jetson, and the total drops to around $600. AI training runs on free cloud GPUs, so you don't need a gaming PC. You can do the first two chapters with no hardware at all.</p>`;
 }
 
-let tm,db=null,ref=null;
+let tm,db=null,ref=null,justDone=null,activeSec='top';
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   clearTimeout(tm);tm=setTimeout(()=>{if(ref)ref.set({done:Object.keys(S.done),sb:S.sb,t:S.t,cap:S.cap||'tc',capv:1}).catch(()=>{});},800);}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200);}
 
-document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.q;if(!id)return;
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.q;if(!id)return;justDone=e.target.checked?id:null;
   if(e.target.checked){S.done[id]=1;if(Q[id].star)toast((id==='mS'?'Mega Star crafted: ':'Star earned: ')+Q[id].item);}else delete S.done[id];
   save();render();});
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-cap]');if(!c)return;S.cap=c.dataset.cap;save();render();toast('Capstone: '+CAPS[S.cap].n);});
@@ -721,7 +804,31 @@ let armed=false;
 $('reset').addEventListener('click',()=>{const b=$('reset');if(!armed){armed=true;b.textContent='Click again to erase all progress';b.classList.add('warn');setTimeout(()=>{armed=false;b.textContent='Reset progress';b.classList.remove('warn');},4000);return;}
   armed=false;b.textContent='Reset progress';b.classList.remove('warn');S={done:{},sb:false,t:0,cap:S.cap||'tc',capv:1};save();render();toast('Progress reset');});
 
+document.documentElement.classList.add('js');
 chapters();shop();cost();blocks();render();
+
+// smooth reveal: mark pieces of each section, then fade them in when the section scrolls into view
+document.querySelectorAll('.band').forEach(sec=>{
+  sec.querySelectorAll(':scope>.wrap>.chead, :scope>.wrap>.cbody, :scope>.wrap>h2, :scope>.wrap>h3, :scope>.wrap>p, .how .step, .fac, .caps, .cost, .shop, .top>div, .tree, .bar-row, .inv').forEach((el,i)=>{el.classList.add('rv-item');el.style.setProperty('--d',Math.min(i,6));});
+});
+const revealIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target);setTimeout(()=>en.target.querySelectorAll('.q').forEach(q=>q.classList.add('seen')),1400);}}),{threshold:.08,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.band').forEach(s=>revealIO.observe(s));
+
+// sidebar: highlight the section you're reading
+const secIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;activeSec=en.target.id;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.sec===activeSec));
+  const a=document.querySelector(`#nav a[data-sec="${activeSec}"]`);const nav=$('nav');
+  if(a){const r=a.offsetTop-nav.clientHeight/2+a.clientHeight/2;nav.scrollTo({top:r,behavior:'smooth'});}
+}),{rootMargin:'-35% 0px -60% 0px'});
+['top',...ORDER,'mega','ultimate','shop'].forEach(id=>{const el=$(id);if(el)secIO.observe(el);});
+
+// sidebar drawer on small screens
+const sb=$('sb'),scrim=$('sbScrim'),opener=$('sbOpen');
+const drawer=on=>{sb.classList.toggle('open',on);scrim.classList.toggle('on',on);opener.setAttribute('aria-expanded',on);};
+opener.addEventListener('click',()=>drawer(!sb.classList.contains('open')));
+scrim.addEventListener('click',()=>drawer(false));
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))drawer(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false);});
 
 (async()=>{try{
   if(!window.claude||!window.claude.use)return;
@@ -735,5 +842,6 @@ chapters();shop();cost();blocks();render();
 }catch(e){}})();
 }
 </script>
+<script type="module" src="./js/builds3d.js"></script>
 </body>
 </html>
