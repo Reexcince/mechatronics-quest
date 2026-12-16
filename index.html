@@ -7,14 +7,14 @@
 <meta name="claude:search" content="An interactive quest book for learning AI and mechatronics, laid out like a game progression tree. Fourteen chapters (Python, Bash and Git, C, C++, machine learning, edge AI and reinforcement learning, MATLAB and Simulink, PLC ladder logic, G-code, assembly, Verilog, Rust, Julia, LabVIEW) have checkable quests that teach transferable skills, chapter star projects, hardware lists and free resources. A capstone lets you pick a telepresence centaur robot driven by a sensor suit and VR headset, a factory cell, mobile robot, drone or exoskeleton, and a final Pro Build adds CAD, PCB, PLC, ROS 2, cloud and safety, with a cost breakdown. Dark styling with pixel lettering and a glowing tech tree.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <style>
-:root{color-scheme:dark;--bg:#13111b;--p1:#1c1928;--p2:#262236;--p3:#312c45;--ink:#f4effb;--mut:#b9b0cc;--line:#3b3552;--acc:#ff6b5b;--acc2:#ff9ecb;--px:"Pixelify Sans","Courier New",monospace}
+:root{color-scheme:dark;--bg:#13111b;--p1:#1c1928;--p2:#262236;--p3:#312c45;--ink:#f4effb;--mut:#cfc8de;--line:#3b3552;--acc:#ff6b5b;--acc2:#ff9ecb;--px:"Chakra Petch",system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
 background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:32px 32px}
 a{color:inherit}
 h1,h2,h3{font-family:var(--px);font-weight:700;line-height:1.05;margin:0}
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tree svg{display:block;width:100%;min-width:760px;height:auto}
 .tree a{cursor:pointer}
 .tree a:hover .hex,.tree a:focus .hex{stroke-width:5}
-.tlab{font:600 15px Rubik,sans-serif;fill:var(--ink)}
+.tlab{font:600 15px Inter,sans-serif;fill:var(--ink)}
 .tglyph{font:700 20px var(--px)}
 .tier{font:500 14px var(--px);fill:var(--mut)}
 .bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
@@ -119,8 +119,8 @@ aside{display:grid;gap:14px}
 .mega{background:radial-gradient(ellipse at 50% 0%,rgba(255,107,91,.22),transparent 60%),#17131f;border-top:2px solid var(--line)}
 .fac{margin-top:22px;background:#1b1727;border:2px solid var(--line);border-radius:10px;padding:8px}
 .fac svg{display:block;width:100%;min-width:720px;height:auto}
-.fl{font:600 14px Rubik,sans-serif;fill:var(--ink)}
-.fl2{font:400 13px Rubik,sans-serif;fill:var(--mut)}
+.fl{font:600 14px Inter,sans-serif;fill:var(--ink)}
+.fl2{font:400 13px Inter,sans-serif;fill:var(--mut)}
 
 /* shopping */
 .shop{display:grid;gap:10px;margin-top:18px}
@@ -258,7 +258,7 @@ body{padding-left:var(--sbw)}
 .stage::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
 .stage-hud{position:absolute;left:12px;top:10px;right:12px;z-index:5;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
 .stage-hud span{font:700 11.5px var(--px);letter-spacing:.06em;text-transform:uppercase;background:var(--m);color:var(--bg);padding:3px 8px;border-radius:4px;align-self:start}
-.stage-hud b{font:600 13.5px Rubik,sans-serif;text-align:right;color:var(--ink);text-shadow:0 1px 6px #000}
+.stage-hud b{font:600 13.5px Inter,sans-serif;text-align:right;color:var(--ink);text-shadow:0 1px 6px #000}
 .stage-step{position:absolute;left:12px;top:40px;z-index:5;font-size:13px;color:var(--ink);background:rgba(19,17,27,.75);border:1px solid var(--line);padding:4px 10px;border-radius:20px;pointer-events:none;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stage-btns{position:absolute;right:10px;bottom:8px;z-index:5;display:flex;gap:6px}
 .stage-btns button{min-width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:rgba(38,34,54,.88);font:700 15px var(--px);padding:0 9px;transition:background .2s,transform .2s}
